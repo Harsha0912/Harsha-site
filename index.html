@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harsha - Personal Site</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Fixed Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="nav-content">
+                <!-- Profile Picture -->
+                <div class="profile-section">
+                    <a href="#home" class="profile-link" aria-label="Home">
+                        <img src="https://via.placeholder.com/40x40?text=H" alt="Harsha" class="profile-img">
+                    </a>
+                    <span class="tooltip">Home</span>
+                </div>
+                
+                <!-- Navigation Links -->
+                <nav class="nav-links">
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#projects" class="nav-link">Projects</a>
+                    <a href="#experience" class="nav-link">Experience</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </nav>
+                
+                <!-- Social Links -->
+                <div class="social-links">
+                    <a href="mailto:your.email@example.com" class="social-link" target="_blank">Email</a>
+                    <a href="https://linkedin.com/in/yourprofile" class="social-link" target="_blank">LinkedIn</a>
+                    <a href="https://github.com/yourusername" class="social-link" target="_blank">GitHub</a>
+                    <a href="https://twitter.com/yourusername" class="social-link" target="_blank">Twitter</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="typing-text">Hey, I'm Harsha</span>
+                </h1>
+                <p class="hero-description">
+                    Software Engineer & Full Stack Developer passionate about creating 
+                    innovative solutions and building exceptional digital experiences.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">View My Work</a>
+                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="container">
+                <h2 class="section-title">About Me</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>
+                            I'm a passionate software engineer with expertise in full-stack development, 
+                            cloud technologies, and modern web frameworks. I enjoy solving complex problems 
+                            and building scalable applications that make a difference.
+                        </p>
+                        <p>
+                            When I'm not coding, you can find me exploring new technologies, contributing 
+                            to open source projects, or sharing knowledge with the developer community.
+                        </p>
+                    </div>
+                    <div class="skills">
+                        <h3>Skills & Technologies</h3>
+                        <div class="skills-grid">
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">TypeScript</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">AWS</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">PostgreSQL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section">
+            <div class="container">
+                <h2 class="section-title">Featured Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="https://via.placeholder.com/400x250?text=Project+1" alt="Project 1">
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Project One</h3>
+                            <p class="project-description">
+                                A full-stack web application built with React and Node.js, 
+                                featuring real-time collaboration and modern UI design.
+                            </p>
+                            <div class="project-tags">
+                                <span class="project-tag">React</span>
+                                <span class="project-tag">Node.js</span>
+                                <span class="project-tag">MongoDB</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="#" class="project-link">Live Demo</a>
+                                <a href="#" class="project-link">GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="https://via.placeholder.com/400x250?text=Project+2" alt="Project 2">
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Project Two</h3>
+                            <p class="project-description">
+                                A machine learning application that processes data and provides 
+                                intelligent insights using Python and modern ML frameworks.
+                            </p>
+                            <div class="project-tags">
+                                <span class="project-tag">Python</span>
+                                <span class="project-tag">TensorFlow</span>
+                                <span class="project-tag">FastAPI</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="#" class="project-link">Live Demo</a>
+                                <a href="#" class="project-link">GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="https://via.placeholder.com/400x250?text=Project+3" alt="Project 3">
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Project Three</h3>
+                            <p class="project-description">
+                                A cloud-native microservices architecture deployed on AWS, 
+                                handling high traffic with scalable infrastructure.
+                            </p>
+                            <div class="project-tags">
+                                <span class="project-tag">AWS</span>
+                                <span class="project-tag">Docker</span>
+                                <span class="project-tag">Kubernetes</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="#" class="project-link">Live Demo</a>
+                                <a href="#" class="project-link">GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="section">
+            <div class="container">
+                <h2 class="section-title">Experience</h2>
+                <div class="experience-list">
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <h3 class="experience-title">Senior Software Engineer</h3>
+                            <span class="experience-company">Tech Company</span>
+                            <span class="experience-duration">2022 - Present</span>
+                        </div>
+                        <p class="experience-description">
+                            Led development of scalable web applications, mentored junior developers, 
+                            and implemented CI/CD pipelines that improved deployment efficiency by 40%.
+                        </p>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <h3 class="experience-title">Full Stack Developer</h3>
+                            <span class="experience-company">Startup Inc</span>
+                            <span class="experience-duration">2020 - 2022</span>
+                        </div>
+                        <p class="experience-description">
+                            Built and maintained multiple client projects using modern web technologies, 
+                            collaborated with cross-functional teams, and delivered high-quality solutions.
+                        </p>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <h3 class="experience-title">Software Developer</h3>
+                            <span class="experience-company">Digital Agency</span>
+                            <span class="experience-duration">2018 - 2020</span>
+                        </div>
+                        <p class="experience-description">
+                            Developed responsive websites and web applications, optimized performance, 
+                            and worked closely with designers to implement pixel-perfect interfaces.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <h2 class="section-title">Let's Connect</h2>
+                <div class="contact-content">
+                    <p class="contact-description">
+                        I'm always interested in hearing about new opportunities and interesting projects. 
+                        Feel free to reach out if you'd like to collaborate!
+                    </p>
+                    <div class="contact-links">
+                        <a href="mailto:your.email@example.com" class="contact-link">
+                            <span class="contact-icon">📧</span>
+                            your.email@example.com
+                        </a>
+                        <a href="https://linkedin.com/in/yourprofile" class="contact-link" target="_blank">
+                            <span class="contact-icon">💼</span>
+                            LinkedIn
+                        </a>
+                        <a href="https://github.com/yourusername" class="contact-link" target="_blank">
+                            <span class="contact-icon">💻</span>
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
