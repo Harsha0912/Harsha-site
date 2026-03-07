@@ -33,32 +33,49 @@ npm run deploy
 
 ## Architecture Overview
 
-### Current Implementation
-The site uses a **single monolithic HTML file** (index.html, 1328 lines) containing:
-- All HTML structure inline
-- Extensive inline CSS (830+ lines in `<style>` tag)
-- Inline JavaScript (144+ lines in `<script>` tag)
-- External `styles.css` and `script.js` files that appear to be from a different template
+### Site Structure
+```
+/
+├── index.html              # Main landing page (single-page with sections)
+├── styles.css              # Main CSS with design tokens and all component styles
+├── script.js               # Main JS: cursor glow, scroll reveals, glow cards, magnetic elements
+├── images/
+│   ├── prosperity.png      # IMC Prosperity project image
+│   └── neural-networks.png # Neural Networks project image
+└── projects/
+    ├── project-page.css    # Shared CSS for all project case study pages
+    ├── project-page.js     # Shared JS for project pages (reveals, glow, nav)
+    ├── prosperity.html     # IMC Prosperity Trading Competition
+    ├── neural-networks.html # Neural Networks from Scratch
+    ├── litigation-signals.html # Litigation Signal Generation
+    ├── lazy-prices.html    # Lazy Prices ML Model
+    ├── asset-pricing.html  # Asset Pricing Replications
+    └── enterprise-ai.html  # Enterprise AI Assistant (LyondellBasell)
+```
 
 ### Key Features
-1. **Animated Background**: Floating gradient orbs with 3D transforms
-2. **Project Tabs**: JavaScript-driven tab switching system for 6 projects
-3. **Timeline Experience**: Custom timeline component with alternating layout
+1. **Bento Grid Projects**: Cards link to individual case study pages
+2. **Project Case Studies**: Full-page deep dives with hero, problem, technical, outcomes sections
+3. **Animated Background**: Dot grid with cursor-following glow
 4. **Smooth Scrolling**: Custom implementation with navbar state changes
-5. **Intersection Observer**: Fade-in animations on scroll
-6. **Performance Optimizations**: RAF, throttling, will-change hints
+5. **Intersection Observer**: Scroll-triggered reveal animations (data-reveal)
+6. **Glow Card Effect**: Mouse-tracking gradient borders on cards
+7. **3D Tilt**: Bento cards tilt on hover (perspective transform)
+8. **Magnetic Elements**: Subtle follow-cursor on interactive elements
 
 ### CSS Architecture
-- Custom properties for theming (--primary, --secondary, --accent colors)
-- Gradient animations and 3D transforms
-- Glass morphism effects with backdrop filters
-- Responsive breakpoints at 768px and 480px
+- Design tokens in `:root` (--bg, --accent, --border, --font-heading, etc.)
+- Gold accent: #c8a44e, Background: #09090b
+- Fonts: Outfit (headings), Inter (body)
+- Glass morphism effects with backdrop-filter
+- Responsive breakpoints at 480px, 768px, 900px
 
 ### JavaScript Patterns
-- Event delegation for project tabs
 - Throttled scroll handlers with RAF
-- Intersection Observer for element animations
-- Typing effect animation for hero title
+- Intersection Observer for element animations (data-reveal -> .visible)
+- Mouse-tracking glow borders on .glow-card elements
+- 3D perspective tilt on bento cards
+- Magnetic pull on [data-magnetic] elements
 
 ## Important Implementation Details
 
@@ -82,27 +99,29 @@ The `showProject()` function manages content switching:
 
 ## Known Issues & Considerations
 
-1. **Duplicate Code**: Both inline and external CSS/JS files exist - inline takes precedence
-2. **File Size**: Single HTML file is 46KB+ which may impact initial load
-3. **No Build Process**: Despite npm scripts, site runs directly from source files
-4. **Hard-coded Content**: All portfolio content is directly in HTML
-5. **Service Worker**: Referenced in script.js but sw.js doesn't exist
+1. **No Build Process**: Despite npm scripts, site runs directly from source files
+2. **Hard-coded Content**: All portfolio content is directly in HTML
+3. **TODO markers**: Some project pages have `[TODO]` comments where specific data needs to be filled in by Harsha
 
 ## Development Guidelines
 
-- Prefer editing the **inline styles and scripts** in index.html over external files
+- Edit `styles.css` for global design changes, `projects/project-page.css` for project page styles
+- Edit `script.js` for main page behavior, `projects/project-page.js` for project page behavior
+- All bento cards in index.html are `<a>` tags linking to project pages
+- Project pages reference `../styles.css` and `../images/` for shared assets
 - Test all animations on both desktop and mobile viewports
 - Verify smooth scrolling behavior when adding/removing sections
-- Check that project tabs maintain state correctly
 - Ensure all gradient animations maintain 60fps performance
 
 ## Testing Checklist
 
-- [ ] Project tabs switch correctly
-- [ ] Smooth scroll to all sections
-- [ ] Navbar becomes "scrolled" state after 50px
-- [ ] Timeline items appear on scroll
-- [ ] All links have correct hrefs
-- [ ] Mobile menu (if implemented) works
+- [ ] All 6 bento cards link to correct project pages
+- [ ] All project pages load styles/JS/images correctly
+- [ ] "Back to Projects" navigation works from all project pages
+- [ ] Smooth scroll to all sections on main page
+- [ ] Navbar becomes "scrolled" state after 60px scroll
+- [ ] Scroll reveal animations trigger on all pages
+- [ ] Glow card effects work on project pages
+- [ ] All pages responsive at 480px, 768px, 900px breakpoints
 - [ ] Animations run at 60fps
 - [ ] Page loads under 3 seconds

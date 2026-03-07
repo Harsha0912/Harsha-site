@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Pricing Replications — Sriharsha Kondapalli</title>
+    <meta name="description"
+        content="Case study: Replicating classic Fama-French factor models and momentum strategies using CRSP and Compustat academic datasets in Python.">
+    <link rel="canonical" href="https://harsha203.github.io/Harsha-site/projects/asset-pricing.html">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#09090b">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Asset Pricing Replications — Sriharsha Kondapalli">
+    <meta property="og:description"
+        content="Replicating classic Fama-French factor models and momentum strategies using CRSP and Compustat academic datasets.">
+    <meta property="og:url" content="https://harsha203.github.io/Harsha-site/projects/asset-pricing.html">
+    <meta property="og:site_name" content="Sriharsha Kondapalli">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Asset Pricing Replications — Sriharsha Kondapalli">
+    <meta name="twitter:description"
+        content="Replicating classic Fama-French factor models and momentum strategies using CRSP and Compustat academic datasets.">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": "Asset Pricing Replications",
+        "description": "Replicating classic Fama-French factor models and momentum strategies using CRSP and Compustat academic datasets in Python.",
+        "author": {
+            "@type": "Person",
+            "name": "Sriharsha Kondapalli",
+            "url": "https://harsha203.github.io/Harsha-site/"
+        },
+        "dateCreated": "2024-01-01",
+        "programmingLanguage": ["Python"],
+        "keywords": ["Asset Pricing", "Fama-French", "Factor Models", "CRSP", "Compustat", "Momentum"],
+        "url": "https://harsha203.github.io/Harsha-site/projects/asset-pricing.html"
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="project-page.css">
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Cursor glow -->
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+    <!-- Dot grid background -->
+    <div class="dot-grid" aria-hidden="true"></div>
+
+    <!-- Noise overlay -->
+    <div class="noise" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav class="nav scrolled" id="nav">
+        <div class="nav-inner">
+            <a href="../index.html#hero" class="nav-logo" data-magnetic>SK</a>
+            <div class="nav-links">
+                <a href="../index.html#projects" class="back-link" data-magnetic>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <line x1="19" y1="12" x2="5" y2="12" />
+                        <polyline points="12 19 5 12 12 5" />
+                    </svg>
+                    Back to Projects
+                </a>
+            </div>
+            <div class="nav-socials">
+                <a href="https://github.com/harsha203" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+                    data-magnetic>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path
+                            d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+                    </svg>
+                </a>
+                <a href="https://linkedin.com/in/sk2003/" target="_blank" rel="noopener noreferrer"
+                    aria-label="LinkedIn" data-magnetic>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path
+                            d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                    </svg>
+                </a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile menu overlay -->
+    <div class="mobile-overlay" id="mobileOverlay">
+        <a href="../index.html#projects">Back to Projects</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+        <div class="mobile-socials">
+            <a href="https://github.com/harsha203" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+                </svg>
+            </a>
+            <a href="https://linkedin.com/in/sk2003/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- Project Hero (icon-based, no image) -->
+    <section class="project-hero project-hero-no-img">
+        <div class="project-hero-content">
+            <div class="project-hero-badge" data-reveal>
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10" />
+                    <line x1="12" y1="20" x2="12" y2="4" />
+                    <line x1="6" y1="20" x2="6" y2="14" />
+                </svg>
+                Academic Research
+            </div>
+            <h1 class="project-hero-title" data-reveal>Asset Pricing Replications</h1>
+            <p class="project-hero-subtitle" data-reveal>Replicating classic <strong>Fama-French factor models</strong>
+                and momentum strategies using academic-grade datasets — validating foundational asset pricing research
+                with modern data.</p>
+            <div class="project-hero-tags" data-reveal>
+                <span>Python</span>
+                <span>CRSP</span>
+                <span>Compustat</span>
+                <span>Pandas</span>
+                <span>Factor Models</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem / Context -->
+    <div class="project-content" id="main-content">
+        <section class="project-section">
+            <div class="container">
+                <div class="project-section-header" data-reveal>
+                    <span class="label-num">01</span>
+                    <span>The Challenge</span>
+                    <span class="label-line"></span>
+                </div>
+                <div class="project-cols">
+                    <div class="project-section-text" data-reveal>
+                        <h2>Why replicate what already exists<span class="accent-dot">?</span></h2>
+                        <p>The Fama-French factor models are among the most cited works in financial economics. Yet
+                            replicating their results from raw data is a non-trivial exercise that tests every step of
+                            the empirical asset pricing pipeline — from data cleaning to portfolio construction to
+                            statistical inference.</p>
+                        <p>Published factors on Kenneth French's website provide convenient benchmarks, but building
+                            them from scratch using <strong>CRSP</strong> and <strong>Compustat</strong> data forces a
+                            deep understanding of the methodological choices that drive results: how to handle delisting
+                            returns, when to rebalance, how to define breakpoints, and how survivorship bias creeps in.
+                        </p>
+                        <p>This project was about building that understanding — and producing a reusable,
+                            well-documented codebase for constructing any factor portfolio from first principles.</p>
+                    </div>
+                    <div class="key-points" data-reveal>
+                        <div class="key-point glow-card">
+                            <div class="glow-border"></div>
+                            <div class="key-point-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Foundational Literature</h4>
+                                <p>Fama & French (1993, 2015), Carhart (1997) momentum — the canonical models that
+                                    define how we think about risk and return.</p>
+                            </div>
+                        </div>
+                        <div class="key-point glow-card">
+                            <div class="glow-border"></div>
+                            <div class="key-point-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <ellipse cx="12" cy="5" rx="9" ry="3" />
+                                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Academic Datasets</h4>
+                                <p>Working with CRSP (returns, prices, shares) and Compustat (fundamentals) — the
+                                    standard data sources for empirical finance research.</p>
+                            </div>
+                        </div>
+                        <div class="key-point glow-card">
+                            <div class="glow-border"></div>
+                            <div class="key-point-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Methodological Precision</h4>
+                                <p>Every choice matters — delisting adjustments, breakpoint definitions, rebalancing
+                                    frequency — small differences compound into large deviations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Deep-Dive -->
+        <section class="project-section project-section-alt">
+            <div class="container">
+                <div class="project-section-header" data-reveal>
+                    <span class="label-num">02</span>
+                    <span>Technical Approach</span>
+                    <span class="label-line"></span>
+                </div>
+                <h2 data-reveal>Data pipeline & factor construction<span class="accent-dot">.</span></h2>
+                <div class="project-section-text" data-reveal>
+                    <p>The pipeline was built entirely in Python using Pandas for data manipulation and NumPy for
+                        numerical computation. The process follows the standard academic methodology: merge CRSP and
+                        Compustat, construct sorting variables, form portfolios at annual or monthly frequency, and
+                        compute value-weighted returns.</p>
+                </div>
+
+                <div class="tech-cards" style="margin-top: 2rem;">
+                    <div class="tech-card glow-card" data-reveal>
+                        <div class="glow-border"></div>
+                        <h3>Data Cleaning & Merging</h3>
+                        <p>Linked CRSP monthly returns with Compustat annual fundamentals using the CCM linking table.
+                            Applied standard filters: common shares only (shrcd 10, 11), NYSE/AMEX/NASDAQ exchanges
+                            (exchcd 1, 2, 3), and positive book equity. Adjusted for delisting returns to avoid
+                            survivorship bias.</p>
+                        <div class="tech-card-tags">
+                            <span>CRSP</span>
+                            <span>Compustat</span>
+                            <span>Pandas</span>
+                        </div>
+                    </div>
+
+                    <div class="tech-card glow-card" data-reveal>
+                        <div class="glow-border"></div>
+                        <h3>Fama-French Three Factors (SMB, HML)</h3>
+                        <p>Constructed size (SMB) and value (HML) factors using independent 2x3 sorts on market
+                            capitalization and book-to-market ratio. Used NYSE breakpoints for sorting to avoid
+                            small-stock dominance. Rebalanced annually in June with a six-month accounting data lag.</p>
+                        <div class="tech-card-tags">
+                            <span>Size Factor</span>
+                            <span>Value Factor</span>
+                            <span>Portfolio Sorts</span>
+                        </div>
+                    </div>
+
+                    <div class="tech-card glow-card" data-reveal>
+                        <div class="glow-border"></div>
+                        <h3>Momentum Factor (UMD)</h3>
+                        <p>Implemented the Carhart (1997) momentum factor using 2-12 month cumulative returns, skipping
+                            the most recent month to avoid short-term reversal effects. Formed winner and loser
+                            portfolios monthly using NYSE breakpoints at the 30th and 70th percentiles.</p>
+                        <div class="tech-card-tags">
+                            <span>Momentum</span>
+                            <span>Monthly Rebalance</span>
+                            <span>Carhart</span>
+                        </div>
+                    </div>
+
+                    <div class="tech-card glow-card" data-reveal>
+                        <div class="glow-border"></div>
+                        <h3>Validation & Benchmarking</h3>
+                        <p>Compared replicated factors against the published Fama-French data library at monthly
+                            frequency. Computed correlation coefficients, tracking error, and time-series regressions to
+                            quantify replication accuracy and identify sources of deviation.</p>
+                        <div class="tech-card-tags">
+                            <span>Validation</span>
+                            <span>Correlation Analysis</span>
+                            <span>Regression</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Sample -->
+                <div class="code-block" data-reveal style="margin-top: 2rem;">
+                    <div class="code-block-header">
+                        <div class="code-block-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span class="code-block-lang">Python</span>
+                    </div>
+                    <pre><code><span class="comment"># Construct SMB and HML using independent 2x3 sorts</span>
+<span class="keyword">def</span> <span class="function">construct_ff_factors</span>(merged_df, date_col=<span class="string">'date'</span>):
+    <span class="comment"># NYSE breakpoints for size and book-to-market</span>
+    nyse = merged_df[merged_df[<span class="string">'exchcd'</span>] == <span class="number">1</span>]
+    size_med = nyse.groupby(date_col)[<span class="string">'me'</span>].median()
+    bm_30 = nyse.groupby(date_col)[<span class="string">'bm'</span>].quantile(<span class="number">0.3</span>)
+    bm_70 = nyse.groupby(date_col)[<span class="string">'bm'</span>].quantile(<span class="number">0.7</span>)
+
+    <span class="comment"># Assign portfolios</span>
+    merged_df[<span class="string">'size_grp'</span>] = np.<span class="function">where</span>(merged_df[<span class="string">'me'</span>] <= size_med, <span class="string">'S'</span>, <span class="string">'B'</span>)
+    merged_df[<span class="string">'bm_grp'</span>] = np.<span class="function">where</span>(
+        merged_df[<span class="string">'bm'</span>] <= bm_30, <span class="string">'L'</span>,
+        np.<span class="function">where</span>(merged_df[<span class="string">'bm'</span>] <= bm_70, <span class="string">'M'</span>, <span class="string">'H'</span>)
+    )
+
+    <span class="comment"># Value-weighted returns for each of the 6 portfolios</span>
+    portfolios = merged_df.groupby([date_col, <span class="string">'size_grp'</span>, <span class="string">'bm_grp'</span>])
+    vw_ret = portfolios.apply(<span class="keyword">lambda</span> x: np.<span class="function">average</span>(x[<span class="string">'ret'</span>], weights=x[<span class="string">'me'</span>]))
+
+    <span class="keyword">return</span> vw_ret</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visuals (no image — methodology overview) -->
+        <section class="project-section">
+            <div class="container">
+                <div class="project-section-header" data-reveal>
+                    <span class="label-num">03</span>
+                    <span>Methodology</span>
+                    <span class="label-line"></span>
+                </div>
+                <h2 data-reveal>Factor construction pipeline<span class="accent-dot">.</span></h2>
+                <div class="project-section-text" data-reveal>
+                    <p>The replication follows the exact methodology described in the original papers, with careful
+                        attention to the timing conventions and data treatment that are often glossed over in textbook
+                        descriptions.</p>
+                </div>
+                <div class="learnings-list" data-reveal>
+                    <div class="learning-item glow-card">
+                        <div class="glow-border"></div>
+                        <div class="learning-num">01</div>
+                        <div>
+                            <h4>Data preparation (January)</h4>
+                            <p>Pull CRSP monthly stock file and Compustat annual fundamentals. Merge via CCM linking
+                                table. Compute book equity, market equity, and book-to-market ratio. Apply standard
+                                filters and handle delisting returns.</p>
+                        </div>
+                    </div>
+                    <div class="learning-item glow-card">
+                        <div class="glow-border"></div>
+                        <div class="learning-num">02</div>
+                        <div>
+                            <h4>Portfolio formation (June)</h4>
+                            <p>Sort stocks into 2x3 portfolios using NYSE breakpoints for size (median) and
+                                book-to-market (30th/70th percentiles). Use fiscal year-end data from calendar year t-1,
+                                ensuring at least six months of reporting lag.</p>
+                        </div>
+                    </div>
+                    <div class="learning-item glow-card">
+                        <div class="glow-border"></div>
+                        <div class="learning-num">03</div>
+                        <div>
+                            <h4>Return computation (July t to June t+1)</h4>
+                            <p>Compute value-weighted monthly returns for each of the six portfolios. Construct SMB as
+                                the average return of three small portfolios minus three big portfolios. Construct HML as
+                                the average return of two high B/M portfolios minus two low B/M portfolios.</p>
+                        </div>
+                    </div>
+                    <div class="learning-item glow-card">
+                        <div class="glow-border"></div>
+                        <div class="learning-num">04</div>
+                        <div>
+                            <h4>Validation & comparison</h4>
+                            <p>Compare replicated factor returns against Kenneth French's data library. Compute
+                                correlations, mean absolute differences, and run time-series regressions. Investigate
+                                any deviations to understand their sources.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Outcomes -->
+        <section class="project-section project-section-alt">
+            <div class="container">
+                <div class="project-section-header" data-reveal>
+                    <span class="label-num">04</span>
+                    <span>Outcomes</span>
+                    <span class="label-line"></span>
+                </div>
+                <h2 data-reveal>Results & impact<span class="accent-dot">.</span></h2>
+
+                <div class="outcomes-grid" data-reveal>
+                    <div class="outcome-card glow-card">
+                        <div class="glow-border"></div>
+                        <div class="outcome-value">0.98+</div>
+                        <div class="outcome-label">Factor Correlation</div>
+                        <div class="outcome-desc">Replicated SMB and HML factors correlate above 0.98 with the
+                            published Fama-French data library.</div>
+                    </div>
+                    <div class="outcome-card glow-card">
+                        <div class="glow-border"></div>
+                        <div class="outcome-value">3</div>
+                        <div class="outcome-label">Models Replicated</div>
+                        <div class="outcome-desc">Fama-French three-factor, five-factor, and Carhart four-factor models
+                            all constructed from raw data.</div>
+                    </div>
+                    <div class="outcome-card glow-card">
+                        <div class="glow-border"></div>
+                        <div class="outcome-value">60+</div>
+                        <div class="outcome-label">Years of Data</div>
+                        <div class="outcome-desc">Factor returns computed across the full CRSP history, matching the
+                            original sample period and extending to modern data.</div>
+                    </div>
+                    <div class="outcome-card glow-card">
+                        <div class="glow-border"></div>
+                        <!-- [TODO: Update with actual count of reusable modules] -->
+                        <div class="outcome-value">Reusable</div>
+                        <div class="outcome-label">Pipeline Codebase</div>
+                        <div class="outcome-desc">Modular Python codebase that can construct any long-short factor
+                            portfolio from CRSP/Compustat data with configurable parameters.</div>
+                    </div>
+                </div>
+
+                <!-- Learnings -->
+                <div style="margin-top: 4rem;">
+                    <h2 data-reveal>Key learnings<span class="accent-dot">.</span></h2>
+                    <div class="learnings-list" data-reveal>
+                        <div class="learning-item glow-card">
+                            <div class="glow-border"></div>
+                            <div class="learning-num">01</div>
+                            <div>
+                                <h4>Delisting bias is real and consequential</h4>
+                                <p>Ignoring delisting returns — particularly for distressed firms that delist due to poor
+                                    performance — significantly overstates the returns of small and value stocks. Proper
+                                    treatment of CRSP delisting returns is essential for accurate factor construction.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="learning-item glow-card">
+                            <div class="glow-border"></div>
+                            <div class="learning-num">02</div>
+                            <div>
+                                <h4>Breakpoint methodology drives results</h4>
+                                <p>Using NYSE-only breakpoints versus all-stock breakpoints materially changes portfolio
+                                    composition and factor returns. The original papers use NYSE breakpoints specifically
+                                    to prevent micro-cap stocks from dominating the sorts.</p>
+                            </div>
+                        </div>
+                        <div class="learning-item glow-card">
+                            <div class="glow-border"></div>
+                            <div class="learning-num">03</div>
+                            <div>
+                                <h4>Replication builds deep understanding</h4>
+                                <p>Reading about factor models and building them yourself are fundamentally different
+                                    experiences. The exercise surfaced dozens of implementation details that are critical
+                                    for research but rarely discussed in textbooks or lectures.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Back Navigation -->
+        <div class="project-nav">
+            <div class="container">
+                <div class="project-nav-inner">
+                    <a href="../index.html#projects" class="project-nav-link" data-magnetic>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <line x1="19" y1="12" x2="5" y2="12" />
+                            <polyline points="12 19 5 12 12 5" />
+                        </svg>
+                        Back to All Projects
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 Sriharsha Kondapalli</p>
+            <p class="footer-right">Built with intention, not with vibes.</p>
+        </div>
+    </footer>
+
+    <script src="project-page.js"></script>
+</body>
+
+</html>

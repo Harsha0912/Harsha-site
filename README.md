@@ -16,8 +16,8 @@ A modern, responsive personal portfolio website built with vanilla HTML, CSS, an
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/harsha-personal-site.git
-   cd harsha-personal-site
+   git clone https://github.com/harsha203/Harsha-site.git
+   cd Harsha-site
    ```
 
 2. **Install dependencies**
@@ -180,9 +180,9 @@ Feel free to submit issues and feature requests!
 
 ## 📧 Contact
 
-- **Email**: your.email@example.com
-- **LinkedIn**: [your-profile](https://linkedin.com/in/yourprofile)
-- **GitHub**: [yourusername](https://github.com/yourusername)
+- **Email**: harshakondapalli@utexas.edu
+- **LinkedIn**: [sk2003](https://linkedin.com/in/sk2003/)
+- **GitHub**: [harsha203](https://github.com/harsha203)
 
 ---
 

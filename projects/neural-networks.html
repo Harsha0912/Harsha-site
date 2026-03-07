@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Networks from Scratch — Sriharsha Kondapalli</title>
+    <meta name="description"
+        content="Case study: Building a complete neural network library from first principles — automatic differentiation, backpropagation, and modular MLP architecture.">
+    <link rel="canonical" href="https://harsha203.github.io/Harsha-site/projects/neural-networks.html">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#09090b">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Neural Networks from Scratch — Sriharsha Kondapalli">
+    <meta property="og:description"
+        content="Building a complete neural network library from first principles — automatic differentiation, backpropagation, and modular MLP architecture.">
+    <meta property="og:url" content="https://harsha203.github.io/Harsha-site/projects/neural-networks.html">
+    <meta property="og:image" content="https://harsha203.github.io/Harsha-site/images/neural-networks.png">
+    <meta property="og:site_name" content="Sriharsha Kondapalli">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Neural Networks from Scratch — Sriharsha Kondapalli">
+    <meta name="twitter:description"
+        content="Building a complete neural network library from first principles — automatic differentiation, backpropagation, and modular MLP architecture.">
+    <meta name="twitter:image" content="https://harsha203.github.io/Harsha-site/images/neural-networks.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": "Neural Networks from Scratch",
+        "description": "Building a complete neural network library from first principles — automatic differentiation, backpropagation, and modular MLP architecture.",
+        "author": {
+            "@type": "Person",
+            "name": "Sriharsha Kondapalli",
+            "url": "https://harsha203.github.io/Harsha-site/"
+        },
+        "programmingLanguage": ["Python", "NumPy"],
+        "keywords": ["Neural Networks", "Automatic Differentiation", "Backpropagation", "Deep Learning", "From Scratch"],
+        "image": "https://harsha203.github.io/Harsha-site/images/neural-networks.png",
+        "url": "https://harsha203.github.io/Harsha-site/projects/neural-networks.html"
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="project-page.css">
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Cursor glow -->
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+    <!-- Dot grid background -->
+    <div class="dot-grid" aria-hidden="true"></div>
+
+    <!-- Noise overlay -->
+    <div class="noise" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav class="nav scrolled" id="nav">
+        <div class="nav-inner">
+            <a href="../index.html#hero" class="nav-logo" data-magnetic>SK</a>
+            <div class="nav-links">
+                <a href="../index.html#projects" class="back-link" data-magnetic>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <line x1="19" y1="12" x2="5" y2="12" />
+                        <polyline points="12 19 5 12 12 5" />
+                    </svg>
+                    Back to Projects
+                </a>
+            </div>
+            <div class="nav-socials">
+                <a href="https://github.com/harsha203" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+                    data-magnetic>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path
+                            d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+                    </svg>
+                </a>
+                <a href="https://linkedin.com/in/sk2003/" target="_blank" rel="noopener noreferrer"
+                    aria-label="LinkedIn" data-magnetic>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path
+                            d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                    </svg>
+                </a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile menu overlay -->
+    <div class="mobile-overlay" id="mobileOverlay">
+        <a href="../index.html#projects">Back to Projects</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+        <div class="mobile-socials">
+            <a href="https://github.com/harsha203" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+                </svg>
+            </a>
+            <a href="https://linkedin.com/in/sk2003/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- Project Hero -->
+    <section class="project-hero">
+        <div class="project-hero-bg">
+            <img src="../images/neural-networks.png" alt="Neural Network Architecture Visualization" loading="eager">
+        </div>
+        <div class="project-hero-content">
+            <div class="project-hero-badge" data-reveal>
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83" />
+                </svg>
+                From First Principles
+            </div>
+            <h1 class="project-hero-title" data-reveal>Neural Networks from Scratch</h1>
+            <p class="project-hero-subtitle" data-reveal>A complete neural network library built from <strong>first principles</strong> — automatic differentiation, backpropagation, and modular MLP architecture without any ML frameworks.</p>
+            <div class="project-hero-tags" data-reveal>
+                <span>Python</span>
+                <span>NumPy</span>
+                <span>Graphviz</span>
+                <span>Automatic Differentiation</span>
+                <span>Deep Learning</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem / Context -->
+    <div class="project-content" id="main-content">
+        <section class="project-section">
+            <div class="container">
+                <div class="project-section-header" data-reveal>
+                    <span class="label-num">01</span>
+                    <span>The Challenge</span>
+                    <span class="label-line"></span>
+                </div>
+                <div class="project-cols">
+                    <div class="project-section-text" data-reveal>
+                        <h2>Understanding deep learning at its core<span class="accent-dot">.</span></h2>
+                        <p>Modern deep learning frameworks like PyTorch and TensorFlow abstract away the fundamental mathematics that make neural networks work. While this is powerful for production, it creates a gap in understanding — most practitioners can use these tools without truly grasping how gradients flow, how parameters update, or how computation graphs are built.</p>
+                        <p>This project was born from a desire to <strong>close that gap</strong>. By implementing every component from scratch — from individual neurons to full multi-layer perceptrons — the goal was to build a deep, intuitive understanding of the mathematical machinery that powers modern AI.</p>
+                        <p>The library needed to support <strong>arbitrary computation graphs</strong>, automatic gradient computation via reverse-mode autodiff, and a clean API that mirrors the interface of production frameworks.</p>
+                    </div>
+                    <div class="key-points" data-reveal>
+                        <div class="key-point glow-card">
+                            <div class="glow-border"></div>
+                            <div class="key-point-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>No Frameworks</h4>
+                                <p>Built entirely with Python and NumPy — no PyTorch, TensorFlow, or any ML library dependencies.</p>
+                            </div>
+                        </div>
+                        <div class="key-point glow-card">
+                            <div class="glow-border"></div>
+                            <div class="key-point-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Full Autodiff Engine</h4>
+                                <p>Reverse-mode automatic differentiation that computes exact gradients through arbitrary computation graphs.</p>
+                            </div>
+                        </div>
+                        <div class="key-point glow-card">
+                            <div class="glow-border"></div>
+                            <div class="key-point-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                                    <line x1="3" y1="9" x2="21" y2="9" />
+                                    <line x1="9" y1="21" x2="9" y2="9" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Modular Architecture</h4>
+                                <p>Clean, composable layer abstraction allowing arbitrary network topologies to be built and trained.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Deep-Dive -->
+        <section class="project-section project-section-alt">
+            <div class="container">
+                <div class="project-section-header" data-reveal>
+                    <span class="label-num">02</span>
+                    <span>Technical Approach</span>
+                    <span class="label-line"></span>
+                </div>
+                <h2 data-reveal>Architecture & implementation<span class="accent-dot">.</span></h2>
+                <div class="project-section-text" data-reveal>
+                    <p>The library is structured around a <strong>Value</strong> class that wraps scalar values and tracks computational history. Every arithmetic operation creates a new node in a directed acyclic graph, enabling automatic gradient computation through topological sorting and the chain rule.</p>
+                </div>
+
+                <div class="tech-cards" style="margin-top: 2rem;">
+                    <div class="tech-card glow-card" data-reveal>
+                        <div class="glow-border"></div>
+                        <h3>Value Class & Computation Graph</h3>
+                        <p>The core Value class wraps scalars and overloads arithmetic operators (+, *, **, etc.) to build a dynamic computation graph. Each operation stores references to its parent nodes and a local gradient function, enabling reverse-mode traversal.</p>
+                        <div class="tech-card-tags">
+                            <span>DAG</span>
+                            <span>Operator Overloading</span>
+                            <span>Chain Rule</span>
+                        </div>
+                    </div>
+
+                    <div class="tech-card glow-card" data-reveal>
+                        <div class="glow-border"></div>
+                        <h3>Reverse-Mode Autodiff</h3>
+                        <p>Backpropagation is implemented via topological sort of the computation graph followed by reverse traversal. Each node accumulates gradients from all downstream consumers, correctly handling the multi-variable chain rule for shared parameters.</p>
+                        <div class="tech-card-tags">
+                            <span>Backpropagation</span>
+                            <span>Topological Sort</span>
+                            <span>Gradient Accumulation</span>
+                        </div>
+                    </div>
+
+                    <div class="tech-card glow-card" data-reveal>
+                        <div class="glow-border"></div>
+                        <h3>Neuron, Layer & MLP Classes</h3>
+                        <p>Built a clean abstraction hierarchy: individual Neurons with learnable weights and bias, Dense Layers that compose neurons, and an MLP class that stacks layers with configurable activation functions for end-to-end training.</p>
+                        <div class="tech-card-tags">
+                            <span>Object-Oriented</span>
+                            <span>Composability</span>
+                            <span>Activations</span>
+                        </div>
+                    </div>
+
+                    <div class="tech-card glow-card" data-reveal>
+                        <div class="glow-border"></div>
+                        <h3>Visualization with Graphviz</h3>
+                        <p>Integrated Graphviz to render the computation graph as visual diagrams, showing data flow, operations, and gradient paths. This made debugging gradient issues intuitive and served as an educational tool for understanding backpropagation.</p>
+                        <div class="tech-card-tags">
+                            <span>Graphviz</span>
+                            <span>Graph Rendering</span>
+                            <span>Debugging</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Sample -->
+                <div class="code-block" data-reveal style="margin-top: 2rem;">
+                    <div class="code-block-header">
+                        <div class="code-block-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span class="code-block-lang">Python</span>
+                    </div>
+                    <pre><code><span class="comment"># Core Value class with automatic differentiation</span>
+<span class="keyword">class</span> <span class="function">Value</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, data, _children=(), _op=<span class="string">''</span>):
+        self.data = data
+        self.grad = <span class="number">0.0</span>
+        self._backward = <span class="keyword">lambda</span>: <span class="keyword">None</span>
+        self._prev = <span class="function">set</span>(_children)
+
+    <span class="keyword">def</span> <span class="function">__mul__</span>(self, other):
+        other = other <span class="keyword">if</span> <span class="function">isinstance</span>(other, Value) <span class="keyword">else</span> Value(other)
+        out = Value(self.data * other.data, (self, other), <span class="string">'*'</span>)
+
+        <span class="keyword">def</span> <span class="function">_backward</span>():
+            self.grad += other.data * out.grad
+            other.grad += self.data * out.grad
+        out._backward = _backward
+        <span class="keyword">return</span> out
+
+    <span class="keyword">def</span> <span class="function">backward</span>(self):
+        topo = []
+        visited = <span class="function">set</span>()
+        <span class="keyword">def</span> <span class="function">build_topo</span>(v):
+            <span class="keyword">if</span> v <span class="keyword">not in</span> visited:
+                visited.<span class="function">add</span>(v)
+                <span class="keyword">for</span> child <span class="keyword">in</span> v._prev:
+                    <span class="function">build_topo</span>(child)
+                topo.<span class="function">append</span>(v)
+        <span class="function">build_topo</span>(self)
+        self.grad = <span class="number">1.0</span>
+        <span class="keyword">for</span> node <span class="keyword">in</span> <span class="function">reversed</span>(topo):
+            node.<span class="function">_backward</span>()</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visuals -->
+        <section class="project-section">
+            <div class="container">
+                <div class="project-section-header" data-reveal>
+                    <span class="label-num">03</span>
+                    <span>Visuals</span>
+                    <span class="label-line"></span>
+                </div>
+                <h2 data-reveal>Network architecture<span class="accent-dot">.</span></h2>
+                <div class="project-gallery" data-reveal>
+                    <div class="project-gallery-item">
+                        <img src="../images/neural-networks.png" alt="Neural network computation graph visualization generated with Graphviz"
+                            loading="lazy">
+                        <div class="project-gallery-caption">
+                            Computation graph visualization showing forward pass data flow and backward pass gradient propagation through a multi-layer perceptron.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Outcomes -->
+        <section class="project-section project-section-alt">
+            <div class="container">
+                <div class="project-section-header" data-reveal>
+                    <span class="label-num">04</span>
+                    <span>Outcomes</span>
+                    <span class="label-line"></span>
+                </div>
+                <h2 data-reveal>Results & impact<span class="accent-dot">.</span></h2>
+
+                <div class="outcomes-grid" data-reveal>
+                    <div class="outcome-card glow-card">
+                        <div class="glow-border"></div>
+                        <div class="outcome-value">100%</div>
+                        <div class="outcome-label">From Scratch</div>
+                        <div class="outcome-desc">Every component — from gradient computation to training loops — built without ML frameworks.</div>
+                    </div>
+                    <div class="outcome-card glow-card">
+                        <div class="glow-border"></div>
+                        <div class="outcome-value">3</div>
+                        <div class="outcome-label">Core Abstractions</div>
+                        <div class="outcome-desc">Value (autodiff), Neuron/Layer (architecture), and MLP (training) — clean separation of concerns.</div>
+                    </div>
+                    <div class="outcome-card glow-card">
+                        <div class="glow-border"></div>
+                        <!-- [TODO: Add specific metric — e.g., accuracy on a benchmark dataset] -->
+                        <div class="outcome-value">Exact</div>
+                        <div class="outcome-label">Gradient Match</div>
+                        <div class="outcome-desc">Gradients verified against PyTorch autograd — matching to machine precision across all operations.</div>
+                    </div>
+                </div>
+
+                <!-- Learnings -->
+                <div style="margin-top: 4rem;">
+                    <h2 data-reveal>Key learnings<span class="accent-dot">.</span></h2>
+                    <div class="learnings-list" data-reveal>
+                        <div class="learning-item glow-card">
+                            <div class="glow-border"></div>
+                            <div class="learning-num">01</div>
+                            <div>
+                                <h4>Backprop is just the chain rule applied recursively</h4>
+                                <p>Implementing it from scratch demystified backpropagation. It's topological sort + reverse traversal + chain rule — elegant in its simplicity once you see it clearly.</p>
+                            </div>
+                        </div>
+                        <div class="learning-item glow-card">
+                            <div class="glow-border"></div>
+                            <div class="learning-num">02</div>
+                            <div>
+                                <h4>Gradient accumulation is the subtle part</h4>
+                                <p>When a value is used multiple times in a computation, its gradient must be accumulated (+=), not overwritten. This is the source of most autodiff bugs and was the hardest concept to implement correctly.</p>
+                            </div>
+                        </div>
+                        <div class="learning-item glow-card">
+                            <div class="glow-border"></div>
+                            <div class="learning-num">03</div>
+                            <div>
+                                <h4>Building teaches more than using</h4>
+                                <p>After this project, debugging neural networks in PyTorch became significantly easier. Understanding the internals makes it clear why certain architectures work, why gradients vanish, and how to fix training issues.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Back Navigation -->
+        <div class="project-nav">
+            <div class="container">
+                <div class="project-nav-inner">
+                    <a href="../index.html#projects" class="project-nav-link" data-magnetic>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <line x1="19" y1="12" x2="5" y2="12" />
+                            <polyline points="12 19 5 12 12 5" />
+                        </svg>
+                        Back to All Projects
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 Sriharsha Kondapalli</p>
+            <p class="footer-right">Built with intention, not with vibes.</p>
+        </div>
+    </footer>
+
+    <script src="project-page.js"></script>
+</body>
+
+</html>

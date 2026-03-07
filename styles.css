@@ -18,7 +18,7 @@
     --bg-elevated: #0f0f11;
     --bg-card: rgba(255, 255, 255, 0.03);
     --bg-card-hover: rgba(255, 255, 255, 0.05);
-    --text: #71717a;
+    --text: #8a8a93;
     --text-bright: #d4d4d8;
     --text-heading: #fafafa;
     --accent: #c8a44e;
@@ -141,7 +141,7 @@ strong {
     top: 0;
     left: 0;
     right: 0;
-    z-index: 100;
+    z-index: 200;
     padding: 1.25rem 0;
     transition: all 0.5s var(--ease);
 }
@@ -222,11 +222,13 @@ strong {
     transition: width 0.4s var(--ease);
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active {
     color: var(--text-heading);
 }
 
-.nav-links a:hover::after {
+.nav-links a:hover::after,
+.nav-links a.active::after {
     width: 100%;
 }
 
@@ -714,6 +716,7 @@ strong {
 }
 
 .bento-card {
+    display: block;
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 16px;
@@ -825,11 +828,25 @@ strong {
     margin-top: 1rem;
 }
 
-.meta-badge {
+.meta-badge,
+.meta-link {
     font-size: 0.68rem;
     font-weight: 600;
-    color: var(--accent);
     letter-spacing: 0.02em;
+}
+
+.meta-badge {
+    color: var(--accent);
+}
+
+.meta-link {
+    color: var(--text);
+    margin-left: 1rem;
+    transition: color 0.3s var(--ease);
+}
+
+.bento-card:hover .meta-link {
+    color: var(--accent);
 }
 
 /* ============================================
@@ -1107,8 +1124,106 @@ strong {
     }
 }
 
+/* ============================================
+   Mobile Hamburger Menu
+   ============================================ */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 28px;
+    height: 28px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 201;
+}
+
+.hamburger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--text-bright);
+    border-radius: 2px;
+    transition: all 0.3s var(--ease);
+    transform-origin: center;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+.mobile-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 199;
+    background: rgba(9, 9, 11, 0.97);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s var(--ease), visibility 0.35s;
+}
+
+.mobile-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-overlay a {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-bright);
+    letter-spacing: 0.02em;
+    transition: color 0.3s var(--ease);
+    padding: 0.5rem 1rem;
+}
+
+.mobile-overlay a:hover {
+    color: var(--accent);
+}
+
+.mobile-overlay .mobile-socials {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.mobile-overlay .mobile-socials a {
+    font-size: 1rem;
+    color: var(--text);
+}
+
+.mobile-overlay .mobile-socials a:hover {
+    color: var(--accent);
+}
+
 @media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
     .nav-links {
+        display: none;
+    }
+
+    .nav-socials {
         display: none;
     }
 
@@ -1173,6 +1288,42 @@ strong {
     .btn-ghost {
         justify-content: center;
     }
+}
+
+/* --- Screen Reader Only --- */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* --- Skip Link --- */
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 1rem;
+    z-index: 300;
+    padding: 0.75rem 1.5rem;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 0 0 8px 8px;
+    text-decoration: none;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 0;
+    outline: 2px solid var(--text-heading);
+    outline-offset: 2px;
 }
 
 /* --- Focus Styles --- */

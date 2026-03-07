@@ -6,6 +6,8 @@
 (function () {
     'use strict';
 
+    const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+
     // =====================
     // Cursor Glow (follows mouse)
     // =====================
@@ -13,7 +15,7 @@
     let mouseX = 0, mouseY = 0;
     let glowX = 0, glowY = 0;
 
-    if (window.matchMedia('(pointer: fine)').matches && cursorGlow) {
+    if (hasFinePointer && cursorGlow) {
         document.addEventListener('mousemove', (e) => {
             mouseX = e.clientX;
             mouseY = e.clientY;
@@ -34,7 +36,6 @@
     // Navbar Scroll Effect
     // =====================
     const nav = document.getElementById('nav');
-    let navTicking = false;
 
     function updateNav() {
         if (window.scrollY > 60) {
@@ -42,15 +43,31 @@
         } else {
             nav.classList.remove('scrolled');
         }
-        navTicking = false;
     }
 
-    window.addEventListener('scroll', () => {
-        if (!navTicking) {
-            requestAnimationFrame(updateNav);
-            navTicking = true;
-        }
-    });
+    // =====================
+    // Mobile Hamburger Menu
+    // =====================
+    const hamburger = document.getElementById('hamburger');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+
+    if (hamburger && mobileOverlay) {
+        hamburger.addEventListener('click', () => {
+            const isOpen = mobileOverlay.classList.toggle('open');
+            hamburger.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', isOpen);
+            document.body.style.overflow = isOpen ? 'hidden' : '';
+        });
+
+        mobileOverlay.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileOverlay.classList.remove('open');
+                hamburger.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            });
+        });
+    }
 
     // =====================
     // Smooth Scroll
@@ -90,7 +107,7 @@
     // =====================
     // Glow Card Effect (mouse-tracking gradient border)
     // =====================
-    if (window.matchMedia('(pointer: fine)').matches) {
+    if (hasFinePointer) {
         const glowCards = document.querySelectorAll('.glow-card');
 
         glowCards.forEach(card => {
@@ -142,7 +159,7 @@
     // =====================
     // Magnetic Elements
     // =====================
-    if (window.matchMedia('(pointer: fine)').matches) {
+    if (hasFinePointer) {
         const magneticElements = document.querySelectorAll('[data-magnetic]');
 
         magneticElements.forEach(el => {
@@ -245,7 +262,6 @@
     const parallaxSections = document.querySelectorAll('.section');
 
     function updateParallax() {
-        const scrollY = window.scrollY;
         const vh = window.innerHeight;
 
         parallaxSections.forEach(section => {
@@ -260,47 +276,47 @@
         });
     }
 
-    let parallaxTicking = false;
-    window.addEventListener('scroll', () => {
-        if (!parallaxTicking) {
-            requestAnimationFrame(() => {
-                updateParallax();
-                parallaxTicking = false;
-            });
-            parallaxTicking = true;
-        }
-    });
-
     // =====================
     // Active Nav Highlight
     // =====================
     const sections = document.querySelectorAll('.section, .hero');
     const navLinks = document.querySelectorAll('.nav-links a');
+    let currentActiveId = null;
 
     function updateActiveNav() {
-        const scrollY = window.scrollY + 200;
+        const sy = window.scrollY + 200;
+        let newActiveId = null;
 
-        sections.forEach(section => {
-            const top = section.offsetTop;
-            const height = section.offsetHeight;
-            const id = section.getAttribute('id');
-
-            if (scrollY >= top && scrollY < top + height) {
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${id}`) {
-                        link.classList.add('active');
-                    }
-                });
+        for (let i = sections.length - 1; i >= 0; i--) {
+            const section = sections[i];
+            if (sy >= section.offsetTop) {
+                newActiveId = section.getAttribute('id');
+                break;
             }
-        });
+        }
+
+        if (newActiveId !== currentActiveId) {
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${newActiveId}`);
+            });
+            currentActiveId = newActiveId;
+        }
     }
 
+    // =====================
+    // Unified Scroll Handler
+    // =====================
+    let scrollTicking = false;
+
     window.addEventListener('scroll', () => {
-        if (!navTicking) {
+        if (!scrollTicking) {
             requestAnimationFrame(() => {
+                updateNav();
+                updateParallax();
                 updateActiveNav();
+                scrollTicking = false;
             });
+            scrollTicking = true;
         }
     });
 
