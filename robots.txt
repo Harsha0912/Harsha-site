@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://harsha203.github.io/Harsha-site/sitemap.xml
+Sitemap: https://Harsha0912.github.io/Harsha-site/sitemap.xml

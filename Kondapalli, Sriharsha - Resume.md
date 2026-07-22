@@ -1,5 +1,5 @@
 **SRIHARSHA KONDAPALLI**  
-harshakondapalli@utexas.edu • (281) 777-0605 • linkedin.com/in/sk2003/ • Github.com/harsha203
+harshakondapalli@utexas.edu • (281) 777-0605 • linkedin.com/in/sk2003/ • Github.com/Harsha0912
 
 **EDUCATION**														  
 **The University of Texas at Austin** \- *B.S. Statistics and Data Science*; *Minor in Business; Certificate in Computer Science*	May 2026
