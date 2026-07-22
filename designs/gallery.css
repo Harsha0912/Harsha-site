@@ -1,0 +1,449 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap");
+
+/* Component-local link and paragraph styles intentionally share element selectors. */
+/* stylelint-disable no-descending-specificity */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  background: #0b0b0a;
+  color: #f3efe5;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: "DM Sans", sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: 8px;
+  left: 8px;
+  padding: 12px 16px;
+  background: #fff;
+  color: #000;
+  transform: translateY(-140%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+:focus-visible {
+  outline: 3px solid #ff6038;
+  outline-offset: 4px;
+}
+
+.gallery-header {
+  height: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 3vw;
+  border-bottom: 1px solid #34332f;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.gallery-header a {
+  font-size: 22px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.gallery-hero {
+  min-height: 82vh;
+  padding: 9vw 3vw 5vw;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-content: space-between;
+  gap: 32px;
+}
+
+.gallery-hero > p {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 12px;
+}
+
+.gallery-hero h1 {
+  grid-column: 1 / -1;
+  margin: 0;
+  max-width: 12ch;
+  font:
+    400 clamp(4rem, 11vw, 11rem) / 0.82 "Instrument Serif",
+    serif;
+  text-wrap: balance;
+}
+
+.gallery-hero > div {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  border-top: 1px solid #34332f;
+  padding-top: 18px;
+}
+
+.gallery-hero > div p {
+  max-width: 52ch;
+  margin: 0;
+  color: #aaa59b;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid #34332f;
+}
+
+.gallery-card {
+  min-width: 0;
+  padding: 3vw;
+  border-right: 1px solid #34332f;
+  border-bottom: 1px solid #34332f;
+}
+
+.gallery-card:nth-child(even) {
+  border-right: 0;
+}
+
+.gallery-card > a:first-child {
+  display: block;
+  text-decoration: none;
+}
+
+.card-preview {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  margin-bottom: 24px;
+  background: var(--card-bg, #eee);
+  color: var(--card-ink, #111);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 8%);
+  transition-property: transform, box-shadow;
+  transition-duration: 220ms;
+}
+
+.gallery-card > a:first-child:hover .card-preview {
+  transform: translateY(-5px);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 15%),
+    0 22px 50px rgb(0 0 0 / 28%);
+}
+
+.card-preview b {
+  position: absolute;
+  top: 8%;
+  left: 6%;
+  font-size: clamp(2rem, 7vw, 7rem);
+  line-height: 1;
+}
+
+.card-preview i {
+  position: absolute;
+  display: block;
+}
+
+.card-copy > span {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #aaa59b;
+}
+
+.card-copy h2 {
+  margin: 10px 0 6px;
+  font:
+    400 clamp(2.4rem, 5vw, 5rem) / 0.95 "Instrument Serif",
+    serif;
+}
+
+.card-copy p {
+  max-width: 52ch;
+  color: #aaa59b;
+}
+
+.card-copy strong {
+  display: inline-block;
+  margin-top: 10px;
+}
+
+.inspiration {
+  min-height: 44px;
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  color: #827e75;
+  font-size: 12px;
+}
+
+.card-latent-space {
+  --card-bg: #050608;
+  --card-ink: #60e6ff;
+}
+
+.card-latent-space i:nth-child(1) {
+  inset: 18% 15%;
+  border: 1px solid #8b72ff;
+  border-radius: 50%;
+}
+
+.card-latent-space i:nth-child(2) {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff7043;
+  right: 25%;
+  top: 28%;
+  box-shadow:
+    -170px 80px #60e6ff,
+    -50px 160px #8b72ff;
+}
+
+.card-quant-monograph {
+  --card-bg: #eeeae0;
+  --card-ink: #6f1d2c;
+}
+
+.card-quant-monograph i:nth-child(1) {
+  top: 18%;
+  left: 48%;
+  height: 70%;
+  border-left: 1px solid #6f1d2c;
+}
+
+.card-quant-monograph i:nth-child(2) {
+  left: 6%;
+  right: 6%;
+  bottom: 15%;
+  border-top: 4px double #111;
+}
+
+.card-razor-ledger {
+  --card-bg: #f2f0e9;
+  --card-ink: #111;
+}
+
+.card-razor-ledger .card-preview {
+  box-shadow: 8px 8px 0 #ff4d00;
+}
+
+.card-razor-ledger i:nth-child(1) {
+  inset: 35% 5% auto;
+  border-top: 4px solid #111;
+}
+
+.card-variable-hypothesis {
+  --card-bg: #f7f2e8;
+  --card-ink: #721817;
+}
+
+.card-variable-hypothesis b {
+  font-stretch: condensed;
+  transform: scaleX(1.6);
+  transform-origin: left;
+}
+
+.card-variable-hypothesis i:nth-child(1) {
+  width: 38%;
+  height: 22%;
+  right: 6%;
+  bottom: 12%;
+  background: #1e4dff;
+}
+
+.card-field-notes {
+  --card-bg: #efe7d6;
+  --card-ink: #20201d;
+}
+
+.card-field-notes i:nth-child(1) {
+  inset: 10%;
+  background: repeating-linear-gradient(#0000 0 30px, #b7ab96 31px);
+}
+
+.card-field-notes i:nth-child(2) {
+  height: 70%;
+  left: 28%;
+  top: 15%;
+  border-left: 2px solid #b52b24;
+  transform: rotate(-4deg);
+}
+
+.card-quant-observatory {
+  --card-bg: #080b0e;
+  --card-ink: #9ef7c4;
+}
+
+.card-quant-observatory i:nth-child(1) {
+  inset: 0;
+  background-image:
+    linear-gradient(#9ef7c41a 1px, transparent 1px),
+    linear-gradient(90deg, #9ef7c41a 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.card-quant-observatory i:nth-child(2) {
+  left: 8%;
+  right: 8%;
+  bottom: 16%;
+  height: 28%;
+  border: 1px solid #9ef7c4;
+}
+
+.card-model-playground {
+  --card-bg: #faf6eb;
+  --card-ink: #101010;
+}
+
+.card-model-playground i:nth-child(1) {
+  width: 32%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #c9ff4a;
+  right: 10%;
+  top: 12%;
+  box-shadow: -160px 100px 0 #ff4f66;
+}
+
+.card-model-playground i:nth-child(2) {
+  left: 34%;
+  bottom: 10%;
+  width: 30%;
+  height: 20%;
+  border: 4px solid #2855ff;
+  border-radius: 30px;
+}
+
+.card-research-filmstrip {
+  --card-bg: #f4f2ec;
+  --card-ink: #10100f;
+}
+
+.card-research-filmstrip i:nth-child(1) {
+  top: 0;
+  bottom: 0;
+  left: 45%;
+  width: 28%;
+  background: #111;
+}
+
+.card-research-filmstrip i:nth-child(2) {
+  top: 8%;
+  bottom: 8%;
+  right: 5%;
+  border-left: 1px solid #111;
+}
+
+.card-quiet-museum {
+  --card-bg: #e9e3d6;
+  --card-ink: #5d443a;
+}
+
+.card-quiet-museum i:nth-child(1) {
+  width: 34%;
+  height: 58%;
+  background: #6d7b68;
+  left: 50%;
+  top: 18%;
+  box-shadow: 0 0 0 12px #f6f1e7;
+}
+
+.card-bauhaus-systems {
+  --card-bg: #f1eadc;
+  --card-ink: #111;
+}
+
+.card-bauhaus-systems i:nth-child(1) {
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e8392e;
+  right: 8%;
+  top: 8%;
+}
+
+.card-bauhaus-systems i:nth-child(2) {
+  width: 26%;
+  height: 62%;
+  background: #1649a5;
+  left: 42%;
+  bottom: 0;
+}
+
+.card-bauhaus-systems i:nth-child(3) {
+  width: 30%;
+  height: 24%;
+  background: #f3c62f;
+  left: 5%;
+  bottom: 8%;
+}
+
+.gallery-footer {
+  padding: 8vw 3vw 3vw;
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  align-items: end;
+}
+
+.gallery-footer a {
+  font:
+    400 clamp(1.6rem, 4vw, 4rem) / 1 "Instrument Serif",
+    serif;
+}
+
+.gallery-footer p {
+  max-width: 48ch;
+  color: #aaa59b;
+}
+
+@media (width <= 760px) {
+  .gallery-hero {
+    grid-template-columns: 1fr;
+    padding-top: 24vw;
+  }
+
+  .gallery-hero h1,
+  .gallery-hero > div {
+    grid-column: 1;
+  }
+
+  .gallery-hero > div {
+    display: block;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-card,
+  .gallery-card:nth-child(even) {
+    border-right: 0;
+    padding: 24px;
+  }
+
+  .gallery-footer {
+    display: block;
+    padding: 72px 24px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

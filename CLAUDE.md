@@ -8,6 +8,7 @@ Sriharsha Kondapalli's editorial portfolio and six project case studies. The sit
 
 ```bash
 npm run dev       # Live server on port 3000
+npm run dev:designs # Design gallery server on port 4174
 npm run format    # Prettier for source files
 npm run lint      # ESLint for JavaScript
 npm run lint:css  # Stylelint for CSS
@@ -21,11 +22,15 @@ index.html                 Homepage content and metadata
 styles.css                 Global tokens, layout, navigation, homepage components
 script.js                  Homepage reveals, project preview, active nav, local time
 menu.js                    Shared progressive mobile navigation
+content/portfolio-data.mjs Shared verified content for design concepts
+designs/                   Comparison gallery, runtime, and ten theme systems
 images/                    Portfolio and social-preview images
 projects/*.html            Six case-study pages
 projects/project-page.css  Shared case-study layout and component styles
 projects/project-page.js   Shared case-study reveals and navigation state
 scripts/build-sites.mjs    Sites worker build adapter
+scripts/design-html.mjs    Gallery and concept HTML renderer
+scripts/serve-designs.mjs  Local gallery server
 ```
 
 The homepage is an editorial single page with:
@@ -37,6 +42,8 @@ The homepage is an editorial single page with:
 5. About/Now, experience, and contact sections.
 
 The desktop project preview is an enhancement only. Every project title, summary, outcome, and route remains available in the static HTML, and mobile uses a stacked list.
+
+The `/designs/` route is a private design exploration layer. It renders ten independent visual systems from the same truthful content model, while the approved homepage at `/` remains unchanged.
 
 ## Design system
 

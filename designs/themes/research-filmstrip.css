@@ -1,0 +1,299 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+:root {
+  --bg: #080808;
+  --ink: #f2efe8;
+  --signal: #ff3b1f;
+  --film-rule: rgb(242 239 232 / 32%);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.design-rail {
+  text-transform: uppercase;
+}
+
+.film-intro {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 34vw);
+  grid-template-rows: auto 1fr auto;
+  gap: 28px;
+  align-items: end;
+  padding: 110px clamp(20px, 4vw, 64px) 48px;
+  background:
+    linear-gradient(90deg, transparent 0 74%, rgb(255 59 31 / 12%) 74%),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 12.4%,
+      rgb(255 255 255 / 5%) 12.5%
+    );
+}
+
+.film-intro > span {
+  grid-column: 1 / -1;
+  align-self: start;
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+}
+
+.film-intro h1 {
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(4.7rem, 12.6vw, 13rem);
+  font-weight: 400;
+  letter-spacing: -0.075em;
+  line-height: 0.72;
+  text-transform: uppercase;
+}
+
+.film-intro p {
+  max-width: 34ch;
+  margin: 0;
+  padding-bottom: 10px;
+  font-size: clamp(1rem, 1.4vw, 1.3rem);
+}
+
+.film-intro > a {
+  grid-column: 1 / -1;
+  width: fit-content;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--signal);
+  text-transform: uppercase;
+}
+
+.reel {
+  counter-reset: frame;
+}
+
+.frame {
+  min-height: 100svh;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(360px, 1.15fr);
+  grid-template-rows: auto 1fr;
+  gap: 32px 5vw;
+  align-items: center;
+  padding: 88px clamp(20px, 4vw, 64px) 48px;
+  border-top: 1px solid var(--film-rule);
+  background: #0c0c0c;
+}
+
+.frame:nth-child(even) {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.timecode {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  padding-block: 8px;
+  border-block: 1px solid currentcolor;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+}
+
+.frame-copy {
+  z-index: 1;
+}
+
+.frame-copy > span {
+  color: var(--signal);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.frame h2 {
+  margin-block: 18px 24px;
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(3rem, 7vw, 7.2rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+
+.frame-copy p {
+  max-width: 48ch;
+  line-height: 1.7;
+}
+
+.frame-copy strong {
+  display: block;
+  margin-top: 24px;
+  font-size: clamp(1.4rem, 2.2vw, 2.3rem);
+}
+
+.frame-copy a {
+  width: fit-content;
+  margin-top: 28px;
+  padding-inline: 18px;
+  border: 1px solid currentcolor;
+  color: inherit;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition-property: background-color, color, transform;
+  transition-duration: 160ms;
+}
+
+.frame-copy a:hover {
+  background: currentcolor;
+  color: var(--signal);
+}
+
+.frame figure,
+.frame-art {
+  min-height: 54vh;
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: #161616;
+}
+
+.frame figure img {
+  width: 100%;
+  height: 100%;
+  min-height: 54vh;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.12);
+  outline: 1px solid rgb(255 255 255 / 10%);
+  outline-offset: -1px;
+  transition-property: filter, scale;
+  transition-duration: 500ms;
+}
+
+.frame:nth-child(even) figure img {
+  outline-color: rgb(0 0 0 / 10%);
+}
+
+.frame:hover figure img {
+  filter: grayscale(0) contrast(1);
+  scale: 1.015;
+}
+
+.frame-art {
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(
+      135deg,
+      transparent 49.5%,
+      var(--signal) 50% 50.6%,
+      transparent 51%
+    ),
+    repeating-linear-gradient(0deg, #111 0 8px, #171717 8px 9px);
+}
+
+.frame-art i {
+  position: absolute;
+  width: 42%;
+  height: 1px;
+  background: var(--signal);
+}
+
+.frame-art i:nth-child(1) {
+  rotate: 30deg;
+}
+
+.frame-art i:nth-child(2) {
+  rotate: 90deg;
+}
+
+.frame-art i:nth-child(3) {
+  rotate: 150deg;
+}
+
+.experience {
+  padding: 10vw clamp(20px, 4vw, 64px);
+  background: var(--signal);
+  color: #080808;
+}
+
+.section-heading {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 32px;
+  margin-bottom: 7vw;
+}
+
+.section-heading > span {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  max-width: 18ch;
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(2.8rem, 6vw, 6rem);
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+.experience-list article {
+  display: grid;
+  grid-template-columns: 0.55fr 1fr 1fr 2fr;
+  gap: 24px;
+  padding-block: 28px;
+  border-top: 1px solid currentcolor;
+}
+
+.experience-list time {
+  font-variant-numeric: tabular-nums;
+}
+
+.experience-list h3,
+.experience-list p {
+  margin: 0;
+}
+
+@media (width <= 760px) {
+  .film-intro {
+    grid-template-columns: 1fr;
+    min-height: 820px;
+  }
+
+  .film-intro h1 {
+    font-size: clamp(4.2rem, 22vw, 7rem);
+  }
+
+  .film-intro > a {
+    grid-column: 1;
+  }
+
+  .frame {
+    grid-template-columns: 1fr;
+    padding-top: 78px;
+  }
+
+  .frame figure,
+  .frame-art {
+    min-height: 42vh;
+    order: -1;
+  }
+
+  .frame figure img {
+    min-height: 42vh;
+  }
+
+  .section-heading {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-list article {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame:hover figure img {
+    scale: 1;
+  }
+}

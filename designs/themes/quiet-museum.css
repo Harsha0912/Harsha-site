@@ -1,0 +1,327 @@
+/* stylelint-disable no-descending-specificity -- themed sections intentionally reuse generated element patterns */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap");
+
+:root {
+  --bg: #eeeae0;
+  --ink: #282720;
+  --paper: #f8f5ed;
+  --bronze: #746347;
+  --hairline: rgb(40 39 32 / 20%);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+}
+
+.design-rail {
+  background: rgb(238 234 224 / 91%);
+}
+
+.museum-foyer {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.55fr);
+  grid-template-rows: auto 1fr auto;
+  gap: 38px 8vw;
+  align-items: end;
+  padding: 128px max(22px, 7vw) 64px;
+}
+
+.museum-foyer > p:first-child {
+  grid-column: 1 / -1;
+  align-self: start;
+  margin: 0;
+  color: var(--bronze);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.museum-foyer h1 {
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(5rem, 11vw, 11rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.79;
+}
+
+.museum-foyer > p:nth-of-type(2) {
+  max-width: 42ch;
+  margin: 0;
+  padding-bottom: 12px;
+  font-size: clamp(1rem, 1.35vw, 1.22rem);
+  line-height: 1.75;
+}
+
+.museum-foyer > a {
+  grid-column: 1 / -1;
+  width: fit-content;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--bronze);
+  text-underline-offset: 6px;
+}
+
+.rooms {
+  padding: clamp(90px, 12vw, 180px) max(22px, 7vw);
+  background: var(--paper);
+}
+
+.rooms > header {
+  display: grid;
+  grid-template-columns: 0.5fr 1.5fr;
+  gap: 40px;
+  max-width: 1280px;
+  margin: 0 auto clamp(100px, 15vw, 220px);
+}
+
+.rooms > header span,
+.accession {
+  color: var(--bronze);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.rooms > header h2 {
+  max-width: 16ch;
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(3rem, 6vw, 6.5rem);
+  font-weight: 400;
+  line-height: 0.95;
+}
+
+.room {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.35fr) minmax(300px, 1.3fr) minmax(
+      260px,
+      0.65fr
+    );
+  gap: clamp(26px, 5vw, 88px);
+  align-items: center;
+  max-width: 1320px;
+  margin: 0 auto clamp(130px, 17vw, 250px);
+}
+
+.room:nth-of-type(even) figure,
+.room:nth-of-type(even) .museum-object {
+  order: 3;
+}
+
+.accession {
+  align-self: start;
+  display: grid;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline);
+}
+
+.room figure,
+.museum-object {
+  min-height: min(64vw, 680px);
+  margin: 0;
+  background: #ddd7c9;
+  box-shadow:
+    0 36px 80px rgb(61 53 40 / 10%),
+    0 2px 8px rgb(61 53 40 / 8%);
+}
+
+.room figure img {
+  width: 100%;
+  height: 100%;
+  min-height: min(64vw, 680px);
+  object-fit: cover;
+  outline: 1px solid rgb(0 0 0 / 10%);
+  outline-offset: -1px;
+}
+
+.museum-object {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle,
+      transparent 0 24%,
+      rgb(116 99 71 / 23%) 24.4% 25%,
+      transparent 25.4%
+    ),
+    #e9e3d5;
+}
+
+.museum-object i {
+  width: 38%;
+  aspect-ratio: 1 / 1.45;
+  display: block;
+  border-radius: 50% 50% 12% 12%;
+  background: var(--ink);
+  box-shadow: 24px 30px 0 rgb(116 99 71 / 24%);
+}
+
+.wall-label {
+  align-self: end;
+}
+
+.wall-label h3 {
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(2rem, 3.5vw, 4rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.wall-label p {
+  margin-block: 22px;
+  line-height: 1.7;
+}
+
+.wall-label strong {
+  display: block;
+  color: var(--bronze);
+  font-weight: 500;
+}
+
+.wall-label a {
+  width: fit-content;
+  margin-top: 26px;
+  color: var(--bronze);
+  text-underline-offset: 6px;
+}
+
+.museum-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 0 max(22px, 7vw) clamp(90px, 11vw, 160px);
+  background: var(--paper);
+}
+
+.museum-facts div {
+  min-height: 210px;
+  padding: 24px;
+  border-top: 1px solid var(--hairline);
+}
+
+.museum-facts div + div {
+  border-left: 1px solid var(--hairline);
+}
+
+.museum-facts span {
+  color: var(--bronze);
+  font-size: 0.7rem;
+}
+
+.museum-facts strong {
+  display: block;
+  margin-top: 44px;
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(2.4rem, 4vw, 4.4rem);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.museum-facts p {
+  margin-bottom: 0;
+}
+
+.experience {
+  padding: 11vw max(22px, 7vw);
+}
+
+.section-heading {
+  display: grid;
+  grid-template-columns: 0.5fr 1.5fr;
+  gap: 40px;
+  margin-bottom: 8vw;
+}
+
+.section-heading > span {
+  color: var(--bronze);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.7rem;
+}
+
+.section-heading h2 {
+  max-width: 18ch;
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(2.8rem, 6vw, 6rem);
+  font-weight: 400;
+  line-height: 0.95;
+}
+
+.experience-list article {
+  display: grid;
+  grid-template-columns: 0.65fr 1.1fr 1fr 2fr;
+  gap: 24px;
+  padding-block: 30px;
+  border-top: 1px solid var(--hairline);
+}
+
+.experience-list h3,
+.experience-list p {
+  margin: 0;
+}
+
+.experience-list time {
+  color: var(--bronze);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (width <= 820px) {
+  .museum-foyer {
+    grid-template-columns: 1fr;
+    min-height: 800px;
+  }
+
+  .museum-foyer > a {
+    grid-column: 1;
+  }
+
+  .rooms > header,
+  .room,
+  .section-heading {
+    grid-template-columns: 1fr;
+  }
+
+  .room:nth-of-type(even) figure,
+  .room:nth-of-type(even) .museum-object {
+    order: initial;
+  }
+
+  .room figure,
+  .museum-object,
+  .room figure img {
+    min-height: min(112vw, 620px);
+  }
+
+  .museum-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .museum-facts div:nth-child(3) {
+    border-left: 0;
+  }
+
+  .experience-list article {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+@media (width <= 440px) {
+  .museum-foyer h1 {
+    font-size: clamp(4.4rem, 22vw, 6rem);
+  }
+
+  .museum-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .museum-facts div + div {
+    border-top: 1px solid var(--hairline);
+    border-left: 0;
+  }
+}

@@ -6,11 +6,12 @@
   "main": "index.html",
   "scripts": {
     "dev": "live-server --port=3000 --open=/",
+    "dev:designs": "node scripts/serve-designs.mjs",
     "build": "node scripts/build-sites.mjs",
-    "lint": "eslint script.js menu.js projects/*.js scripts/*.mjs tests/*.mjs",
-    "lint:css": "stylelint 'styles.css' 'projects/*.css'",
+    "lint": "eslint script.js menu.js projects/*.js designs/*.js designs/*.mjs content/*.mjs scripts/*.mjs tests/*.mjs",
+    "lint:css": "stylelint 'styles.css' 'projects/*.css' 'designs/*.css' 'designs/themes/*.css'",
     "test": "npm run build && node --test tests/sites-worker.test.mjs",
-    "format": "prettier --write '*.{html,css,js,json}' README.md CLAUDE.md 'projects/*.{css,js}' 'scripts/*.mjs' 'tests/*.mjs'",
+    "format": "prettier --write '*.{html,css,js,json}' README.md CLAUDE.md 'projects/*.{css,js}' 'designs/*.{css,js,mjs}' 'designs/themes/*.css' 'content/*.mjs' 'scripts/*.mjs' 'tests/*.mjs'",
     "serve": "http-server -p 8080 -o",
     "deploy": "gh-pages -d ."
   },
