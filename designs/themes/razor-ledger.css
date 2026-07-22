@@ -1,0 +1,439 @@
+/* stylelint-disable declaration-block-single-line-max-declarations, no-descending-specificity */
+
+/* Razor Ledger — a hard-edged verification dossier. */
+:root {
+  --bg: #f2f0e8;
+  --ink: #070707;
+  --acid: #d9ff38;
+  --red: #e83824;
+  --steel: #d8d8d1;
+}
+
+body {
+  color: var(--ink);
+  background: var(--bg);
+  font-family: Arial, Helvetica, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.design-rail {
+  --bg: #f2f0e8;
+  --ink: #070707;
+
+  border-bottom: 2px solid #000;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.concept-hero {
+  min-height: 100svh;
+  padding: 8rem 2vw 2vw;
+  display: grid;
+  grid-template-columns: 1fr 3fr 1fr;
+  grid-template-rows: auto 1fr auto;
+  gap: 1rem;
+}
+
+.hero-eyebrow {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0.65rem 0;
+  border-block: 2px solid #000;
+  font:
+    800 0.72rem / 1.2 "Courier New",
+    monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.concept-hero h1 {
+  grid-column: 1 / -1;
+  align-self: center;
+  font-size: clamp(4.1rem, 15.7vw, 15rem);
+  font-weight: 900;
+  letter-spacing: -0.095em;
+  line-height: 0.67;
+  text-transform: uppercase;
+}
+
+.concept-hero h1 span {
+  display: block;
+}
+
+.concept-hero h1 span:last-child {
+  color: var(--acid);
+  -webkit-text-stroke: 2px #000;
+  text-shadow: 8px 8px 0 #000;
+}
+
+.hero-thesis {
+  grid-column: 2;
+  max-width: 24ch;
+  margin: 0;
+  padding: 1rem;
+  color: #fff;
+  background: #000;
+  font-size: clamp(1.15rem, 2.5vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.hero-meta {
+  grid-column: 3;
+  display: grid;
+  align-content: end;
+  gap: 0.4rem;
+  font:
+    700 0.68rem / 1.35 "Courier New",
+    monospace;
+  text-transform: uppercase;
+}
+
+.ledger-proof {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-block: 3px solid #000;
+  background: var(--acid);
+}
+
+.ledger-proof div {
+  min-height: 16rem;
+  padding: 1rem;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  border-right: 2px solid #000;
+}
+
+.ledger-proof div:last-child {
+  border-right: 0;
+}
+
+.ledger-proof span {
+  font:
+    800 0.72rem / 1 "Courier New",
+    monospace;
+}
+
+.ledger-proof strong {
+  align-self: center;
+  font-size: clamp(3.8rem, 10vw, 9rem);
+  letter-spacing: -0.09em;
+  line-height: 0.8;
+}
+
+.ledger-proof p {
+  max-width: 19ch;
+  margin: 0;
+  font:
+    700 0.78rem / 1.3 "Courier New",
+    monospace;
+  text-transform: uppercase;
+}
+
+.ledger {
+  padding: 7vw 2vw 10vw;
+  background: #fff;
+}
+
+.ledger > header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: end;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 5px solid #000;
+}
+
+.ledger > header h2 {
+  max-width: 8ch;
+  font-size: clamp(3.2rem, 9vw, 9rem);
+  font-weight: 900;
+  letter-spacing: -0.085em;
+  line-height: 0.75;
+  text-transform: uppercase;
+}
+
+.ledger > header span {
+  padding: 0.65rem;
+  color: #fff;
+  background: var(--red);
+  font:
+    800 0.7rem / 1 "Courier New",
+    monospace;
+  text-transform: uppercase;
+}
+
+.ledger-table {
+  border-bottom: 3px solid #000;
+}
+
+.ledger-row {
+  position: relative;
+  min-height: 8.5rem;
+  display: grid;
+  grid-template-columns: 0.5fr 2.2fr 1.2fr 1.5fr 3rem;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  border-top: 2px solid #000;
+  color: #000;
+  text-decoration: none;
+  transition-property: color, background-color, padding-left, transform;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.ledger-row:hover,
+.ledger-row:focus-visible {
+  color: #fff;
+  background: #000;
+  padding-left: 1.6rem;
+}
+
+.project-no,
+.project-discipline {
+  font:
+    800 0.67rem / 1.3 "Courier New",
+    monospace;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.project-no {
+  width: 2.6rem;
+  height: 2.6rem;
+  display: grid;
+  place-items: center;
+  color: #000;
+  background: var(--acid);
+  border-radius: 50%;
+}
+
+.project-title {
+  max-width: 16ch;
+  font-size: clamp(1.5rem, 3.4vw, 3.7rem);
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.project-outcome {
+  max-width: 23ch;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.project-arrow {
+  justify-self: end;
+  font-size: 1.5rem;
+}
+
+.method-strip {
+  display: flex;
+  overflow: hidden;
+  border-block: 2px solid #000;
+  background: var(--steel);
+}
+
+.method-strip span {
+  min-width: 15rem;
+  padding: 1rem;
+  border-right: 2px solid #000;
+  font:
+    800 0.72rem / 1 "Courier New",
+    monospace;
+  text-transform: uppercase;
+}
+
+.experience {
+  padding: 7vw 2vw 10vw;
+  color: #fff;
+  background: #000;
+}
+
+.section-heading {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 2vw;
+  margin-bottom: 5rem;
+}
+
+.section-heading span,
+.experience-list time {
+  color: var(--acid);
+  font:
+    800 0.72rem / 1.3 "Courier New",
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  max-width: 17ch;
+  font-size: clamp(3rem, 7vw, 7.5rem);
+  font-weight: 900;
+  letter-spacing: -0.075em;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+
+.experience-list {
+  border-top: 2px solid #fff;
+}
+
+.experience-list article {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1.4fr 2fr;
+  gap: 2vw;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid rgb(255 255 255 / 48%);
+}
+
+.experience-list h3 {
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.experience-list strong {
+  color: var(--acid);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.experience-list p {
+  margin: 0;
+  color: #d9d9d9;
+  line-height: 1.45;
+}
+
+.concept-footer {
+  --ink: #f2f0e8;
+  --bg: #070707;
+
+  font-family: Arial, sans-serif;
+}
+
+@media (width <= 860px) {
+  .concept-hero {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .hero-thesis {
+    grid-column: 1 / -1;
+  }
+
+  .hero-meta {
+    grid-column: 2;
+  }
+
+  .ledger-row {
+    grid-template-columns: 0.4fr 2fr 1fr 3rem;
+  }
+
+  .project-outcome {
+    grid-column: 2 / 4;
+  }
+
+  .experience-list article {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .experience-list p {
+    grid-column: 2;
+  }
+}
+
+@media (width <= 620px) {
+  .concept-hero {
+    min-height: 720px;
+    padding: 6rem 0.75rem 1rem;
+    grid-template-columns: 1fr;
+  }
+
+  .concept-hero h1 {
+    font-size: clamp(3.7rem, 21vw, 6.5rem);
+    line-height: 0.73;
+  }
+
+  .concept-hero h1 span:last-child {
+    text-shadow: 4px 4px 0 #000;
+    -webkit-text-stroke-width: 1px;
+  }
+
+  .hero-thesis,
+  .hero-meta {
+    grid-column: 1;
+  }
+
+  .ledger-proof {
+    grid-template-columns: 1fr;
+  }
+
+  .ledger-proof div {
+    min-height: 11rem;
+    border-right: 0;
+    border-bottom: 2px solid #000;
+  }
+
+  .ledger-proof div:last-child {
+    border-bottom: 0;
+  }
+
+  .ledger {
+    padding: 5rem 0.75rem;
+  }
+
+  .ledger > header {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .ledger-row {
+    min-height: 0;
+    grid-template-columns: 3rem 1fr 2.5rem;
+    gap: 0.7rem;
+    padding: 1.25rem 0.5rem;
+  }
+
+  .project-title {
+    font-size: 1.65rem;
+  }
+
+  .project-discipline {
+    grid-column: 2;
+  }
+
+  .project-outcome {
+    grid-column: 2 / 4;
+  }
+
+  .project-arrow {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .method-strip {
+    overflow-x: auto;
+  }
+
+  .method-strip span {
+    min-width: 12rem;
+  }
+
+  .experience {
+    padding: 5rem 0.75rem;
+  }
+
+  .section-heading,
+  .experience-list article {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .experience-list p {
+    grid-column: auto;
+  }
+}

@@ -1,0 +1,256 @@
+/* The rail and ten independent concepts deliberately restyle shared link elements. */
+/* stylelint-disable no-descending-specificity */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+.progressive-only {
+  display: none !important;
+}
+
+.js .progressive-only {
+  display: flex !important;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body,
+button,
+input {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active,
+a:active {
+  transform: scale(0.96);
+}
+
+:focus-visible {
+  outline: 3px solid currentcolor;
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 1000;
+  top: 8px;
+  left: 8px;
+  padding: 12px 16px;
+  background: #fff;
+  color: #000;
+  transform: translateY(-140%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.design-rail {
+  position: fixed;
+  z-index: 90;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 64px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 20px;
+  background: color-mix(in srgb, var(--bg, #fff) 88%, transparent);
+  color: var(--ink, #111);
+  border-bottom: 1px solid color-mix(in srgb, currentcolor 18%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.design-rail > a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.design-rail > div {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.design-rail > div span {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.design-rail nav {
+  justify-self: end;
+  display: flex;
+}
+
+.design-rail nav a {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+
+main {
+  overflow: clip;
+}
+
+main section,
+main article {
+  opacity: 1;
+}
+
+.js main > section:not(:first-child),
+.js main > article:not(:first-child) {
+  opacity: 0;
+  transform: translateY(16px);
+  transition-property: opacity, transform;
+  transition-duration: 420ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.js main > section.is-visible,
+.js main > article.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.concept-footer {
+  padding: 8vw 5vw 3vw;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 28px;
+  align-items: end;
+  background: var(--ink, #111);
+  color: var(--bg, #fff);
+}
+
+.concept-footer > p {
+  grid-column: 1 / -1;
+  max-width: 18ch;
+  margin: 0;
+  font-size: clamp(2.5rem, 7vw, 7rem);
+  line-height: 0.95;
+}
+
+.concept-footer > a {
+  font-size: clamp(1rem, 2.4vw, 2rem);
+}
+
+.concept-footer nav {
+  display: flex;
+  gap: 18px;
+}
+
+.concept-footer small {
+  grid-column: 1 / -1;
+  opacity: 0.7;
+}
+
+.project-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.project-card a,
+.journal-entry a,
+.study a,
+.telemetry a,
+.instrument a,
+.frame a,
+.wall-label a,
+.module a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (width <= 720px) {
+  .design-rail {
+    grid-template-columns: auto 1fr auto;
+    padding: 8px 10px;
+  }
+
+  .design-rail > div {
+    display: block;
+    text-align: center;
+  }
+
+  .design-rail > div span {
+    display: none;
+  }
+
+  .design-rail > div strong {
+    font-size: 13px;
+  }
+
+  .concept-footer {
+    grid-template-columns: 1fr;
+    padding: 72px 20px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .js main > section,
+  .js main > article {
+    opacity: 1;
+    transform: none;
+  }
+}

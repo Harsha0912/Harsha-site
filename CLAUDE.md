@@ -1,127 +1,74 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+## Project overview
 
-## Project Overview
+Sriharsha Kondapalli's editorial portfolio and six project case studies. The site is static HTML, CSS, and JavaScript with no runtime dependencies.
 
-Personal portfolio website for Sriharsha Kondapalli featuring a modern, animated single-page design with sections for introduction, projects, experience, and contact information. Built with vanilla HTML, CSS, and JavaScript with sophisticated animations and effects.
-
-## Development Commands
+## Development commands
 
 ```bash
-# Start development server with live reload (port 3000)
-npm run dev
-
-# Format all files (HTML, CSS, JS, JSON, MD)
-npm run format  
-
-# Lint JavaScript files
-npm run lint
-
-# Lint CSS files  
-npm run lint:css
-
-# Build optimized version
-npm run build
-
-# Deploy to GitHub Pages
-npm run deploy
-
-# Quick start with dependency check
-./start.sh
+npm run dev       # Live server on port 3000
+npm run dev:designs # Design gallery server on port 4174
+npm run format    # Prettier for source files
+npm run lint      # ESLint for JavaScript
+npm run lint:css  # Stylelint for CSS
+npm run build     # Package the static site as dist/server/index.js
 ```
 
-## Architecture Overview
+## Architecture
 
-### Site Structure
-```
-/
-├── index.html              # Main landing page (single-page with sections)
-├── styles.css              # Main CSS with design tokens and all component styles
-├── script.js               # Main JS: cursor glow, scroll reveals, glow cards, magnetic elements
-├── images/
-│   ├── prosperity.png      # IMC Prosperity project image
-│   └── neural-networks.png # Neural Networks project image
-└── projects/
-    ├── project-page.css    # Shared CSS for all project case study pages
-    ├── project-page.js     # Shared JS for project pages (reveals, glow, nav)
-    ├── prosperity.html     # IMC Prosperity Trading Competition
-    ├── neural-networks.html # Neural Networks from Scratch
-    ├── litigation-signals.html # Litigation Signal Generation
-    ├── lazy-prices.html    # Lazy Prices ML Model
-    ├── asset-pricing.html  # Asset Pricing Replications
-    └── enterprise-ai.html  # Enterprise AI Assistant (LyondellBasell)
+```text
+index.html                 Homepage content and metadata
+styles.css                 Global tokens, layout, navigation, homepage components
+script.js                  Homepage reveals, project preview, active nav, local time
+menu.js                    Shared progressive mobile navigation
+content/portfolio-data.mjs Shared verified content for design concepts
+designs/                   Comparison gallery, runtime, and ten theme systems
+images/                    Portfolio and social-preview images
+projects/*.html            Six case-study pages
+projects/project-page.css  Shared case-study layout and component styles
+projects/project-page.js   Shared case-study reveals and navigation state
+scripts/build-sites.mjs    Sites worker build adapter
+scripts/design-html.mjs    Gallery and concept HTML renderer
+scripts/serve-designs.mjs  Local gallery server
 ```
 
-### Key Features
-1. **Bento Grid Projects**: Cards link to individual case study pages
-2. **Project Case Studies**: Full-page deep dives with hero, problem, technical, outcomes sections
-3. **Animated Background**: Dot grid with cursor-following glow
-4. **Smooth Scrolling**: Custom implementation with navbar state changes
-5. **Intersection Observer**: Scroll-triggered reveal animations (data-reveal)
-6. **Glow Card Effect**: Mouse-tracking gradient borders on cards
-7. **3D Tilt**: Bento cards tilt on hover (perspective transform)
-8. **Magnetic Elements**: Subtle follow-cursor on interactive elements
+The homepage is an editorial single page with:
 
-### CSS Architecture
-- Design tokens in `:root` (--bg, --accent, --border, --font-heading, etc.)
-- Gold accent: #c8a44e, Background: #09090b
-- Fonts: Outfit (headings), Inter (body)
-- Glass morphism effects with backdrop-filter
-- Responsive breakpoints at 480px, 768px, 900px
+1. A concise positioning hero and direct contact path.
+2. A proof/results grid.
+3. Four outcome-led selected projects with a progressive desktop preview.
+4. A complete six-project archive.
+5. About/Now, experience, and contact sections.
 
-### JavaScript Patterns
-- Throttled scroll handlers with RAF
-- Intersection Observer for element animations (data-reveal -> .visible)
-- Mouse-tracking glow borders on .glow-card elements
-- 3D perspective tilt on bento cards
-- Magnetic pull on [data-magnetic] elements
+The desktop project preview is an enhancement only. Every project title, summary, outcome, and route remains available in the static HTML, and mobile uses a stacked list.
 
-## Important Implementation Details
+The `/designs/` route is a private design exploration layer. It renders ten independent visual systems from the same truthful content model, while the approved homepage at `/` remains unchanged.
 
-### Animation System
-- Uses `transform: translateZ(0)` and `will-change` for GPU acceleration
-- Gradient orbs animated with `@keyframes float` for continuous movement
-- Parallax effect on hero section using scroll-based transforms
-- All animations check for `prefers-reduced-motion` preference
+## Design system
 
-### Project Tab System
-The `showProject()` function manages content switching:
-- Removes `.active` class from all content/tabs
-- Adds `.active` to selected content/tab
-- Uses CSS display property for visibility
+- Near-black canvas, warm bone text, signal orange and restrained gold accents.
+- Outfit for display typography and Inter for body copy.
+- Exact-property transitions; no `transition: all`.
+- Interactive controls have at least 44px hit targets and `scale(0.96)` press feedback.
+- Headings use balanced wrapping; body copy uses pretty wrapping.
+- Images use a pure-white 10% inset outline in the dark theme.
+- Motion is limited to transform/opacity and disabled or simplified under `prefers-reduced-motion`.
 
-### Performance Considerations
-- Navbar uses `requestAnimationFrame` for scroll detection
-- Intersection Observer disconnects after animation
-- Animations use `contain: layout style paint` for optimization
-- Throttled scroll handlers at 16ms (60fps)
+## Editing guidelines
 
-## Known Issues & Considerations
+- Keep truthful portfolio claims and results aligned with their case studies.
+- Update `projectData` in `script.js` when changing the four selected homepage projects.
+- Keep the six archive routes in `index.html` synchronized with `sitemap.xml`.
+- Keep version query strings on shared CSS/JS references when changing cached assets.
+- Use existing raster assets; avoid adding decorative SVG illustrations or heavy client-side dependencies.
+- Preserve static readability when JavaScript or IntersectionObserver is unavailable.
 
-1. **No Build Process**: Despite npm scripts, site runs directly from source files
-2. **Hard-coded Content**: All portfolio content is directly in HTML
-3. **TODO markers**: Some project pages have `[TODO]` comments where specific data needs to be filled in by Harsha
+## Verification checklist
 
-## Development Guidelines
-
-- Edit `styles.css` for global design changes, `projects/project-page.css` for project page styles
-- Edit `script.js` for main page behavior, `projects/project-page.js` for project page behavior
-- All bento cards in index.html are `<a>` tags linking to project pages
-- Project pages reference `../styles.css` and `../images/` for shared assets
-- Test all animations on both desktop and mobile viewports
-- Verify smooth scrolling behavior when adding/removing sections
-- Ensure all gradient animations maintain 60fps performance
-
-## Testing Checklist
-
-- [ ] All 6 bento cards link to correct project pages
-- [ ] All project pages load styles/JS/images correctly
-- [ ] "Back to Projects" navigation works from all project pages
-- [ ] Smooth scroll to all sections on main page
-- [ ] Navbar becomes "scrolled" state after 60px scroll
-- [ ] Scroll reveal animations trigger on all pages
-- [ ] Glow card effects work on project pages
-- [ ] All pages responsive at 480px, 768px, 900px breakpoints
-- [ ] Animations run at 60fps
-- [ ] Page loads under 3 seconds
+- Run format, JavaScript lint, CSS lint, and build.
+- Confirm the homepage and all six project routes return successfully.
+- Test desktop and 390px mobile layouts without horizontal overflow.
+- Test the mobile menu, keyboard focus, and the desktop project preview.
+- Verify visible focus, skip links, reduced motion, and image alternative text.
+- Confirm GitHub, LinkedIn, email, canonical, Open Graph, robots, and sitemap URLs.

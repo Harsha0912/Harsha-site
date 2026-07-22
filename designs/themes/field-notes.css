@@ -1,0 +1,420 @@
+/* stylelint-disable no-descending-specificity -- theme selectors follow visual sections. */
+:root {
+  --bg: #eee5d2;
+  --ink: #292820;
+  --paper: #f8f1df;
+  --red: #a42a22;
+  --blue: #345a73;
+  --rule: rgb(41 40 32 / 25%);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.design-rail {
+  background: rgb(238 229 210 / 94%);
+  border-bottom: 1px solid var(--ink);
+  font-family: "Courier New", monospace;
+}
+
+.notebook-cover {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 92px clamp(16px, 5vw, 72px) clamp(30px, 5vw, 72px);
+  background:
+    linear-gradient(
+      90deg,
+      transparent 11%,
+      rgb(164 42 34 / 42%) 11.1%,
+      transparent 11.3%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 31px,
+      rgb(52 90 115 / 13%) 31px 32px
+    ),
+    var(--paper);
+  box-shadow: inset 0 -20px 50px rgb(41 40 32 / 8%);
+}
+
+.notebook-cover .concept-hero {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.35fr) 1fr;
+  align-content: center;
+  gap: 20px clamp(28px, 6vw, 100px);
+  padding-left: 9%;
+}
+
+.notebook-cover .hero-eyebrow {
+  align-self: start;
+  margin: 0;
+  font-family: "Courier New", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.notebook-cover h1 {
+  max-width: 9ch;
+  font-size: clamp(3.6rem, 9.5vw, 9.5rem);
+  font-weight: 400;
+  letter-spacing: -0.075em;
+  line-height: 0.82;
+}
+
+.notebook-cover h1 span {
+  display: block;
+}
+
+.notebook-cover h1 span:last-child {
+  color: var(--red);
+  font-style: italic;
+}
+
+.notebook-cover .hero-thesis {
+  grid-column: 2;
+  max-width: 42ch;
+  margin: 14px 0 0;
+  font-size: clamp(1.2rem, 2vw, 1.7rem);
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.notebook-cover .hero-meta {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 22px;
+  font-family: "Courier New", monospace;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+}
+
+.notebook-cover > button {
+  min-width: 180px;
+  min-height: 44px;
+  justify-self: end;
+  padding: 10px 15px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  cursor: pointer;
+  font-family: "Courier New", monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition-property: background-color, color, box-shadow, transform;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.notebook-cover > button:hover,
+.notebook-cover > button[aria-pressed="true"] {
+  background: var(--ink);
+  box-shadow: 5px 5px 0 var(--red);
+  color: var(--paper);
+}
+
+.contents {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.35fr) repeat(3, 1fr);
+  padding: clamp(44px, 7vw, 90px) clamp(16px, 6vw, 92px);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.contents > strong {
+  grid-row: span 2;
+  color: #e8bc73;
+  font-family: "Courier New", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.contents a {
+  min-height: 68px;
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  align-items: start;
+  gap: 10px;
+  padding: 9px 16px 18px 0;
+  border-bottom: 1px solid rgb(248 241 223 / 28%);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  line-height: 1.25;
+  text-decoration: none;
+  transition-property: color, padding-left;
+  transition-duration: 160ms;
+  transition-timing-function: ease-out;
+}
+
+.contents a:hover {
+  padding-left: 8px;
+  color: #e8bc73;
+}
+
+.contents a span {
+  font-family: "Courier New", monospace;
+  font-size: 0.72rem;
+}
+
+.studies {
+  padding: 0 clamp(16px, 6vw, 92px);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 31px,
+      rgb(52 90 115 / 10%) 31px 32px
+    ),
+    var(--paper);
+}
+
+.study {
+  display: grid;
+  grid-template-columns: minmax(100px, 0.32fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 84px);
+  padding: clamp(80px, 12vw, 170px) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.study > aside {
+  position: sticky;
+  top: 94px;
+  align-self: start;
+  padding-top: 7px;
+  color: var(--blue);
+  font-family: "Courier New", monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+
+.study > div {
+  max-width: 840px;
+}
+
+.annotation {
+  width: fit-content;
+  max-width: 56ch;
+  margin: 0 0 clamp(40px, 7vw, 88px) -28px;
+  padding: 10px 14px;
+  background: #fff7ca;
+  box-shadow: 2px 3px 7px rgb(41 40 32 / 16%);
+  color: var(--red);
+  font-family: "Comic Sans MS", cursive;
+  font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+  transform: rotate(-1.2deg);
+}
+
+.study h2 {
+  max-width: 15ch;
+  margin-bottom: clamp(48px, 8vw, 100px);
+  font-size: clamp(3rem, 7.5vw, 7.5rem);
+  font-weight: 400;
+  letter-spacing: -0.065em;
+  line-height: 0.91;
+}
+
+.study h3 {
+  margin: 32px 0 8px;
+  color: var(--red);
+  font-family: "Courier New", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.study > div > p:not(.annotation) {
+  max-width: 62ch;
+  margin: 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.28rem);
+  line-height: 1.75;
+}
+
+.study a {
+  margin-top: 36px;
+  color: var(--blue);
+  font-family: "Courier New", monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-underline-offset: 6px;
+}
+
+.experience {
+  padding: clamp(72px, 10vw, 140px) clamp(16px, 6vw, 92px);
+  background: var(--bg);
+}
+
+.section-heading {
+  display: grid;
+  grid-template-columns: minmax(100px, 0.32fr) 1fr;
+  gap: clamp(24px, 5vw, 84px);
+  margin-bottom: 72px;
+}
+
+.section-heading span {
+  color: var(--red);
+  font-family: "Courier New", monospace;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  max-width: 18ch;
+  font-size: clamp(2.7rem, 5vw, 5.4rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+.experience-list {
+  margin-left: calc(24px + min(24vw, 184px));
+}
+
+.experience-list article {
+  display: grid;
+  grid-template-columns: minmax(100px, 0.45fr) 1fr 1fr;
+  gap: 18px;
+  padding: 28px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.experience-list article > * {
+  margin: 0;
+}
+
+.experience-list time,
+.experience-list strong {
+  font-family: "Courier New", monospace;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+}
+
+.experience-list article p {
+  grid-column: 2 / -1;
+  max-width: 58ch;
+  line-height: 1.65;
+}
+
+.concept-footer {
+  background: var(--blue);
+  color: var(--paper);
+}
+
+.clean-reading .notebook-cover,
+.clean-reading .studies {
+  background: var(--paper);
+}
+
+.clean-reading .annotation,
+.clean-reading .study > aside {
+  display: none;
+}
+
+.clean-reading .study {
+  grid-template-columns: minmax(0, 780px);
+  justify-content: center;
+}
+
+@media (width <= 800px) {
+  .notebook-cover .concept-hero {
+    grid-template-columns: 1fr;
+    padding-left: 12%;
+  }
+
+  .notebook-cover .hero-thesis,
+  .notebook-cover .hero-meta {
+    grid-column: 1;
+  }
+
+  .contents {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contents > strong {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    margin-bottom: 30px;
+  }
+
+  .experience-list {
+    margin-left: 0;
+  }
+}
+
+@media (width <= 560px) {
+  .notebook-cover {
+    min-height: 760px;
+    background:
+      linear-gradient(
+        90deg,
+        transparent 7%,
+        rgb(164 42 34 / 42%) 7.2%,
+        transparent 7.5%
+      ),
+      repeating-linear-gradient(
+        0deg,
+        transparent 0 31px,
+        rgb(52 90 115 / 13%) 31px 32px
+      ),
+      var(--paper);
+  }
+
+  .notebook-cover .concept-hero {
+    padding-left: 8%;
+  }
+
+  .notebook-cover h1 {
+    font-size: clamp(3.2rem, 17vw, 5.4rem);
+  }
+
+  .notebook-cover > button {
+    justify-self: start;
+    margin-left: 8%;
+  }
+
+  .contents {
+    grid-template-columns: 1fr;
+  }
+
+  .study,
+  .section-heading {
+    grid-template-columns: 1fr;
+  }
+
+  .study > aside {
+    position: static;
+  }
+
+  .annotation {
+    margin-left: 0;
+  }
+
+  .experience-list article {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-list article p {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notebook-cover > button,
+  .contents a {
+    transition: none;
+  }
+
+  .annotation {
+    transform: none;
+  }
+}

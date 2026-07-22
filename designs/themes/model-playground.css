@@ -1,0 +1,335 @@
+/* stylelint-disable no-descending-specificity -- themed sections intentionally reuse generated element patterns */
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap");
+
+:root {
+  --bg: #f4f1ff;
+  --ink: #171329;
+  --violet: #6f4dff;
+  --acid: #dfff65;
+  --mint: #a9f4d5;
+  --coral: #ff806a;
+  --soft-shadow: 0 28px 70px rgb(52 35 117 / 15%), 0 2px 8px rgb(23 19 41 / 8%);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Manrope, sans-serif;
+}
+
+.design-rail {
+  font-family: "DM Mono", monospace;
+}
+
+.playground-hero {
+  min-height: 88svh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 130px max(20px, 7vw) 72px;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(circle at 15% 23%, var(--mint) 0 8%, transparent 8.2%),
+    radial-gradient(circle at 88% 35%, var(--coral) 0 6%, transparent 6.2%),
+    radial-gradient(circle at 75% 90%, var(--acid) 0 12%, transparent 12.2%),
+    linear-gradient(135deg, #f4f1ff 0 57%, #e7e0ff 57% 100%);
+}
+
+.playground-hero > p:first-child,
+.lab-bench > header span {
+  font-family: "DM Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.playground-hero h1 {
+  max-width: 10ch;
+  font-size: clamp(4.5rem, 11vw, 10rem);
+  font-weight: 800;
+  letter-spacing: -0.075em;
+  line-height: 0.82;
+}
+
+.playground-hero > p:nth-of-type(2) {
+  max-width: 54ch;
+  margin: 32px auto;
+  font-size: clamp(1rem, 1.7vw, 1.4rem);
+}
+
+.problem-picker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.problem-picker button {
+  min-width: 112px;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 8px 20px rgb(52 35 117 / 12%);
+  cursor: pointer;
+  transition-property: color, background-color, transform, box-shadow;
+  transition-duration: 180ms;
+}
+
+.problem-picker button:hover,
+.problem-picker button[aria-pressed="true"] {
+  background: var(--violet);
+  color: #fff;
+  box-shadow: 0 12px 28px rgb(111 77 255 / 30%);
+}
+
+.lab-bench {
+  padding: clamp(76px, 9vw, 140px) max(20px, 7vw);
+}
+
+.lab-bench > header {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 28px;
+  margin-bottom: 72px;
+}
+
+.lab-bench > header h2 {
+  font-size: clamp(2.8rem, 6vw, 6rem);
+  letter-spacing: -0.06em;
+  line-height: 0.95;
+}
+
+.instrument {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.8fr) minmax(300px, 1.2fr);
+  gap: clamp(28px, 7vw, 110px);
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto clamp(80px, 12vw, 180px);
+}
+
+.instrument:nth-of-type(even) .instrument-visual {
+  order: 2;
+}
+
+.instrument-visual {
+  aspect-ratio: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 44px;
+  background: var(--mint);
+  box-shadow: var(--soft-shadow);
+}
+
+.instrument-2 .instrument-visual {
+  background: var(--coral);
+}
+
+.instrument-3 .instrument-visual {
+  background: var(--acid);
+}
+
+.instrument-visual span {
+  z-index: 2;
+  font-family: "DM Mono", monospace;
+  font-size: clamp(4rem, 9vw, 8rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.instrument-visual i {
+  position: absolute;
+  width: 44%;
+  aspect-ratio: 1;
+  border: 3px solid currentcolor;
+  border-radius: 50%;
+}
+
+.instrument-visual i:nth-child(1) {
+  translate: -42% -35%;
+}
+
+.instrument-visual i:nth-child(2) {
+  translate: 45% 15%;
+}
+
+.instrument-visual i:nth-child(3) {
+  width: 72%;
+  border-radius: 28%;
+  rotate: 22deg;
+}
+
+.instrument > div:last-child > span,
+.instrument strong {
+  font-family: "DM Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.instrument h3 {
+  margin-block: 14px 20px;
+  font-size: clamp(2.4rem, 5vw, 5.5rem);
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+}
+
+.instrument p {
+  max-width: 52ch;
+  font-size: 1.05rem;
+}
+
+.instrument strong {
+  display: block;
+  margin-top: 24px;
+}
+
+.instrument a {
+  width: fit-content;
+  margin-top: 26px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+}
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0 max(20px, 4vw) 10vw;
+  overflow: hidden;
+  border-radius: 34px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.scoreboard div {
+  padding: clamp(24px, 4vw, 54px);
+}
+
+.scoreboard div + div {
+  border-left: 1px solid rgb(255 255 255 / 18%);
+}
+
+.scoreboard span {
+  font-family: "DM Mono", monospace;
+  opacity: 0.55;
+}
+
+.scoreboard strong {
+  display: block;
+  margin-top: 40px;
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.scoreboard p {
+  margin-bottom: 0;
+}
+
+.experience {
+  padding: 8vw max(20px, 7vw);
+  background: #fff;
+}
+
+.section-heading {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 28px;
+  margin-bottom: 64px;
+}
+
+.section-heading h2 {
+  max-width: 18ch;
+  font-size: clamp(2.4rem, 5vw, 5rem);
+  letter-spacing: -0.05em;
+}
+
+.experience-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.experience-list article {
+  padding: 26px;
+  border-radius: 24px;
+  background: var(--bg);
+  box-shadow: 0 8px 30px rgb(52 35 117 / 8%);
+}
+
+.experience-list time {
+  font-family: "DM Mono", monospace;
+  font-size: 0.75rem;
+}
+
+.experience-list h3 {
+  margin-top: 32px;
+  font-size: 1.5rem;
+}
+
+@media (width <= 760px) {
+  .playground-hero {
+    min-height: 760px;
+  }
+
+  .playground-hero h1 {
+    font-size: clamp(4.4rem, 22vw, 7rem);
+  }
+
+  .lab-bench > header,
+  .instrument,
+  .section-heading {
+    grid-template-columns: 1fr;
+  }
+
+  .instrument:nth-of-type(even) .instrument-visual {
+    order: initial;
+  }
+
+  .instrument-visual {
+    border-radius: 28px;
+  }
+
+  .scoreboard {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .scoreboard div:nth-child(3) {
+    border-left: 0;
+  }
+
+  .scoreboard div:nth-child(n + 3) {
+    border-top: 1px solid rgb(255 255 255 / 18%);
+  }
+
+  .experience-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (width <= 420px) {
+  .problem-picker {
+    display: grid;
+    width: 100%;
+  }
+
+  .problem-picker button {
+    width: 100%;
+  }
+
+  .scoreboard {
+    grid-template-columns: 1fr;
+  }
+
+  .scoreboard div + div {
+    border-top: 1px solid rgb(255 255 255 / 18%);
+    border-left: 0;
+  }
+}

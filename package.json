@@ -2,17 +2,16 @@
   "name": "harsha-personal-site",
   "version": "1.0.0",
   "description": "Personal portfolio website for Harsha",
+  "type": "module",
   "main": "index.html",
   "scripts": {
     "dev": "live-server --port=3000 --open=/",
-    "build": "npm run optimize",
-    "optimize": "npm run optimize:css && npm run optimize:js && npm run optimize:images",
-    "optimize:css": "cleancss -o dist/styles.min.css styles.css",
-    "optimize:js": "uglifyjs script.js -o dist/script.min.js -c -m",
-    "optimize:images": "imagemin 'images/*.{jpg,png,gif,svg}' --out-dir=dist/images",
-    "lint": "eslint script.js projects/*.js",
-    "lint:css": "stylelint 'styles.css' 'projects/*.css'",
-    "format": "prettier --write '*.{html,css,js,json,md}' 'projects/*.{html,css,js}'",
+    "dev:designs": "node scripts/serve-designs.mjs",
+    "build": "node scripts/build-sites.mjs",
+    "lint": "eslint script.js menu.js projects/*.js designs/*.js designs/*.mjs content/*.mjs scripts/*.mjs tests/*.mjs",
+    "lint:css": "stylelint 'styles.css' 'projects/*.css' 'designs/*.css' 'designs/themes/*.css'",
+    "test": "npm run build && node --test tests/sites-worker.test.mjs",
+    "format": "prettier --write '*.{html,css,js,json}' README.md CLAUDE.md 'projects/*.{css,js}' 'designs/*.{css,js,mjs}' 'designs/themes/*.css' 'content/*.mjs' 'scripts/*.mjs' 'tests/*.mjs'",
     "serve": "http-server -p 8080 -o",
     "deploy": "gh-pages -d ."
   },
@@ -28,17 +27,13 @@
   "author": "Harsha",
   "license": "MIT",
   "devDependencies": {
-    "clean-css-cli": "^5.6.2",
     "eslint": "^8.57.0",
     "gh-pages": "^6.1.1",
     "http-server": "^14.1.1",
-    "imagemin": "^8.0.1",
-    "imagemin-cli": "^8.0.0",
     "live-server": "^1.2.2",
     "prettier": "^3.2.5",
     "stylelint": "^16.2.1",
-    "stylelint-config-standard": "^36.0.0",
-    "uglify-js": "^3.17.4"
+    "stylelint-config-standard": "^36.0.0"
   },
   "browserslist": [
     "> 1%",
@@ -47,10 +42,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/harsha203/Harsha-site.git"
+    "url": "git+https://github.com/Harsha0912/Harsha-site.git"
   },
   "bugs": {
-    "url": "https://github.com/harsha203/Harsha-site/issues"
+    "url": "https://github.com/Harsha0912/Harsha-site/issues"
   },
-  "homepage": "https://harsha203.github.io/Harsha-site"
+  "homepage": "https://Harsha0912.github.io/Harsha-site"
 }
